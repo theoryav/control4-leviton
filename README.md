@@ -43,7 +43,7 @@ Confirmed working on real hardware. Versions are the driver versions it was test
 | Smart breaker (model number to be added) | Smart breaker | LWHEM or LDATA (to be added) | 2.4.1 | Status, power, current, voltage, power level | Remote trip / remote on results to be added |
 | Decora Smart Wi-Fi outlet (model number to be added) | Outlet | n/a | 1.1.1 | On/off, status, GFCI status | |
 
-Control4 OS tested: 4.2.1
+Control4 controller tested: CORE 3 running OS 4.2.1
 
 ## Supported models
 
