@@ -38,10 +38,11 @@ Composer shows the same build as the integer `YYYYMMDDNN` (for example 202612300
 
 Confirmed working on real hardware. Versions are the driver versions it was tested with.
 
-| Model | Type | Hub | Driver version | Verified | Notes |
+| Model | Type | Driver | Driver version | Verified | Notes |
 |---|---|---|---|---|---|
-| Smart breaker (model number to be added) | Smart breaker | LWHEM or LDATA (to be added) | 2.4.1 | Status, power, current, voltage, power level | Remote trip / remote on results to be added |
-| Decora Smart Wi-Fi outlet (model number to be added) | Outlet | n/a | 1.1.1 | On/off, status, GFCI status | |
+| LWHEM | Smart panel Wi-Fi hub (Gen 1) | My Leviton Bridge | 2026.12.30.1 | Sign-in, discovery of breakers and Decora devices, polling, hub leg voltages, grid current clamp power | |
+| LB115-0ST | 15 A 1-pole smart breaker (Gen 2) | Leviton Smart Breaker | 2026.12.30.1 | Status, power, current, voltage, energy, power level, Gen 2 detected automatically | Remote trip and remote on not yet tested |
+| D215R | Decora Smart Wi-Fi outdoor plug-in | Leviton Smart Outlet | 2026.12.30.1 | On/off control from Control4, status | |
 
 Control4 controller tested: CORE 3 running OS 4.2.1
 
@@ -62,8 +63,10 @@ These follow the same API as the tested devices, but nobody has confirmed them y
 |---|---|---|
 | Decora Smart Wi-Fi dimmers, including D2MSD motion dimmer | Untested | Built from the same switch API as the outlets, plus brightness |
 | Decora fan speed controls (D24SF, DW4SF) | Untested | Uses the Control4 `fan` proxy; please report whether it installs and shows 4 speeds |
-| Gen 1 vs Gen 2 breaker detection (Breaker Generation: Auto) | Partly tested | Set Gen 1 or Gen 2 by hand if Auto guesses wrong |
-| Bridge 2026.12.30.1 under the new file name | Untested | Earlier builds used the same code under the name `theory_my_leviton_bridge.c4z` |
+| LB250-0ST (50 A 2-pole), LB115-AS, LB115-0S smart breakers | Partly tested | Found by the bridge with correct state and power, with the cloud reporting no remote on for LB115-AS and LB115-0S; not yet tried with the breaker driver |
+| Remote trip (Off) and remote on (On) | Untested | Each can be switched off per breaker with Allow Remote Off and Allow Remote On |
+| LDATA (Gen 2 Data Hub) panels | Untested | Supported in the bridge, not yet confirmed on hardware |
+| Gen 1 vs Gen 2 breaker detection (Breaker Generation: Auto) | Partly tested | Correct on LB115-0ST; set Gen 1 or Gen 2 by hand if Auto guesses wrong |
 
 ## Known limitations
 
