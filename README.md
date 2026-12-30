@@ -42,7 +42,7 @@ Confirmed working on real hardware. Versions are the driver versions it was test
 |---|---|---|---|---|---|
 | LWHEM | Smart panel Wi-Fi hub (Gen 1) | My Leviton Bridge | 2026.12.30.1 | Sign-in, discovery of breakers and Decora devices, polling, hub leg voltages, grid current clamp power | |
 | LB115-0ST | 15 A 1-pole smart breaker (Gen 2) | Leviton Smart Breaker | 2026.12.30.1 | Status, power, current, voltage, energy, power level, Gen 2 detected automatically | Remote trip and remote on not yet tested |
-| D215R | Decora Smart Wi-Fi outdoor plug-in | Leviton Smart Outlet | 2026.12.30.1 | On/off control from Control4, status | |
+| D215R | Decora Smart Wi-Fi tamper-resistant in-wall outlet (2nd gen) | Leviton Smart Outlet | 2026.12.30.1 | Status (on/off state, online) | On/off commands from Control4 were used with an earlier build; not yet re-checked on 2026.12.30.1 |
 
 Control4 controller tested: CORE 3 running OS 4.2.1
 
