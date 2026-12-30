@@ -1,0 +1,134 @@
+<devicedata>
+  <agent>True</agent>
+  <copyright>Copyright 2026 THEORY. My Leviton protocol handling adapted from ldata-ha (MIT licence).</copyright>
+  <creator>Steven Stogrin</creator>
+  <name>My Leviton Bridge</name>
+  <model>My Leviton Bridge</model>
+  <manufacturer>THEORY</manufacturer>
+  <driver>DriverWorks</driver>
+  <control>lua_gen</control>
+  <version>2026123001</version>
+  <created>10/22/2026 12:00 PM</created>
+  <modified>12/30/2026 04:00 PM</modified>
+  <proxies qty="1">
+    <proxy>my_leviton_bridge</proxy>
+  </proxies>
+  <states/>
+  <config>
+    <documentation file="www/documentation.html"/>
+    <properties>
+      <property><name>Header Account</name><type>LABEL</type><default>My Leviton Account</default></property>
+      <property><name>Email</name><type>STRING</type><default></default><readonly>false</readonly></property>
+      <property><name>Password</name><type>STRING</type><password>true</password><default></default><readonly>false</readonly></property>
+      <property><name>2FA Code</name><type>STRING</type><default></default><readonly>false</readonly></property>
+
+      <property><name>Header Polling</name><type>LABEL</type><default>Polling</default></property>
+      <property><name>Poll Interval (seconds)</name><type>RANGED_INTEGER</type><minimum>10</minimum><maximum>600</maximum><default>30</default><readonly>false</readonly></property>
+      <property><name>Refresh Live Power</name><type>LIST</type><items><item>Yes</item><item>No</item></items><default>Yes</default><readonly>false</readonly></property>
+
+      <property><name>Header Auto Setup</name><type>LABEL</type><default>Auto Setup</default></property>
+      <property><name>Auto Setup Room</name><type>DEVICE_SELECTOR</type><items><item>roomdevice.c4i</item></items><multiselect>False</multiselect><default></default><readonly>false</readonly></property>
+      <property><name>Auto Setup Result</name><type>STRING</type><default></default><readonly>true</readonly></property>
+
+      <property><name>Header Status</name><type>LABEL</type><default>Status</default></property>
+      <property><name>Status</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Hubs Found</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Breakers Found</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Outlets Found</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Dimmers Found</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Fans Found</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Energy Monitors (CTs)</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Last Poll</name><type>STRING</type><default></default><readonly>true</readonly></property>
+
+      <property><name>Header Diagnostics</name><type>LABEL</type><default>Diagnostics</default></property>
+      <property><name>Debug Mode</name><type>LIST</type><items><item>Off</item><item>On</item></items><default>Off</default><readonly>false</readonly></property>
+      <property><name>Last Commands Received</name><type>STRING</type><default></default><readonly>true</readonly></property>
+			<property>
+				<name>Header Updates</name>
+				<type>LABEL</type>
+				<default>Updates</default>
+			</property>
+			<property>
+				<name>Current Version</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Server Version</name>
+				<type>STRING</type>
+				<default>Not checked yet</default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Available Versions</name>
+				<type>LIST</type>
+				<items>
+					<item>(none)</item>
+				</items>
+				<default>(none)</default>
+			</property>
+			<property>
+				<name>Automatic Updates</name>
+				<type>LIST</type>
+				<items>
+					<item>Off</item>
+					<item>On</item>
+				</items>
+				<default>Off</default>
+			</property>
+			<property>
+				<name>Stable Days</name>
+				<type>RANGED_INTEGER</type>
+				<minimum>0</minimum>
+				<maximum>90</maximum>
+				<default>7</default>
+			</property>
+			<property>
+				<name>Update Status</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+    </properties>
+    <commands>
+      <command><name>Refresh</name><description>Refresh NAME now</description><params/></command>
+    </commands>
+    <actions>
+      <action><name>Auto Setup Breakers (add missing breaker drivers)</name><command>AutoSetup</command></action>
+      <action><name>Auto Setup Outlets (add missing outlet drivers)</name><command>AutoSetupOutlets</command></action>
+      <action><name>Auto Setup Dimmers (add missing dimmer drivers)</name><command>AutoSetupDimmers</command></action>
+      <action><name>Auto Setup Fans (add missing fan drivers)</name><command>AutoSetupFans</command></action>
+      <action><name>Log In Now</name><command>LoginNow</command></action>
+      <action><name>Refresh Now</name><command>RefreshNow</command></action>
+      <action><name>Print Devices (Lua output)</name><command>PrintBreakers</command></action>
+      <action><name>Log Out</name><command>LogOut</command></action>
+			<action>
+				<name>Check for Updates</name>
+				<command>UpdCheck</command>
+			</action>
+			<action>
+				<name>Install Selected Version</name>
+				<command>UpdInstallSelected</command>
+			</action>
+			<action>
+				<name>Update to Latest Stable</name>
+				<command>UpdInstallStable</command>
+			</action>
+    </actions>
+    <script file="driver.lua"></script>
+  </config>
+  <connections>
+    <connection>
+      <id>1</id><facing>6</facing><connectionname>My Leviton Device Links</connectionname><type>1</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>True</linelevel>
+      <classes><class><classname>MY_LEVITON_DEVICES</classname><autobind>True</autobind></class></classes>
+    </connection>
+  </connections>
+  <capabilities></capabilities>
+  <events>
+    <event><id>1</id><name>Cloud Connected</name><description>NAME connected to My Leviton</description></event>
+    <event><id>2</id><name>Cloud Disconnected</name><description>NAME lost its connection to My Leviton</description></event>
+    <event><id>3</id><name>Any Breaker Tripped</name><description>A smart breaker on NAME went off without a remote command (LAST_TRIPPED holds its name)</description></event>
+  </events>
+</devicedata>

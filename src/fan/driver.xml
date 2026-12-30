@@ -1,0 +1,168 @@
+<devicedata>
+  <copyright>Copyright 2026 THEORY. All rights reserved.</copyright>
+  <creator>Steven Stogrin</creator>
+  <manufacturer>THEORY</manufacturer>
+  <name>Leviton Smart Fan</name>
+  <model>Leviton Smart Fan</model>
+  <created>10/22/2026 12:00</created>
+  <modified>12/30/2026 04:00 PM</modified>
+  <version>2026123001</version>
+  <control>lua_gen</control>
+  <controlmethod>IP</controlmethod>
+  <driver>DriverWorks</driver>
+  <composer_categories><category>Comfort</category></composer_categories>
+  <proxies qty="1">
+    <proxy proxybindingid="5001" name="Leviton Smart Fan">fan</proxy>
+  </proxies>
+  <capabilities>
+    <can_reverse>False</can_reverse>
+    <can_set_preset>True</can_set_preset>
+    <discrete_levels>4</discrete_levels>
+    <preset_speed>4</preset_speed>
+  </capabilities>
+  <connections>
+    <connection>
+      <id>1</id><facing>6</facing><connectionname>My Leviton Device Links</connectionname><type>1</type>
+      <consumer>True</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>True</linelevel>
+      <classes><class><classname>MY_LEVITON_DEVICES</classname><autobind>True</autobind></class></classes>
+    </connection>
+    <connection>
+      <id>5001</id><facing>6</facing><connectionname>FAN</connectionname><type>2</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>FAN</classname></class></classes>
+    </connection>
+    <connection>
+      <id>300</id><facing>6</facing><connectionname>Top Button Link (On)</connectionname><type>1</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>301</id><facing>6</facing><connectionname>Bottom Button Link (Off)</connectionname><type>1</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>302</id><facing>6</facing><connectionname>Toggle Button Link</connectionname><type>1</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+  </connections>
+  <events>
+    <event><id>1</id><name>Fan On</name><description>NAME turned on</description></event>
+    <event><id>2</id><name>Fan Off</name><description>NAME turned off</description></event>
+    <event><id>3</id><name>Command Failed</name><description>A command to NAME failed</description></event>
+    <event><id>4</id><name>Fan Offline</name><description>NAME lost its Wi-Fi / cloud connection</description></event>
+    <event><id>5</id><name>Fan Online</name><description>NAME is connected again</description></event>
+    <event><id>6</id><name>Communication Lost</name><description>The My Leviton Bridge went offline</description></event>
+    <event><id>7</id><name>Speed Changed</name><description>NAME speed changed (including on/off)</description></event>
+  </events>
+  <config>
+    <script file="driver.lua"></script>
+    <documentation file="www/documentation.html"/>
+    <properties>
+      <property><name>Header Fan</name><type>LABEL</type><default>Fan</default></property>
+      <property><name>Bridge</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Fan Control</name><type>DYNAMIC_LIST</type><default></default><readonly>false</readonly></property>
+      <property><name>Fan Control ID</name><type>STRING</type><default></default><readonly>true</readonly></property>
+
+      <property><name>Header Control</name><type>LABEL</type><default>Control</default></property>
+      <property><name>On Speed</name><type>LIST</type><items><item>Last Speed</item><item>1</item><item>2</item><item>3</item><item>4</item></items><default>Last Speed</default><readonly>false</readonly></property>
+
+      <property><name>Header Keypad LEDs</name><type>LABEL</type><default>Keypad LEDs</default></property>
+      <property><name>LED On Color</name><type>COLOR_SELECTOR</type><default>0,0,255</default><readonly>false</readonly></property>
+      <property><name>LED Off Color</name><type>COLOR_SELECTOR</type><default>0,0,0</default><readonly>false</readonly></property>
+
+      <property><name>Header Status</name><type>LABEL</type><default>Status</default></property>
+      <property><name>Status</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>State</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Device Info</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Last Update</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Last Command Result</name><type>STRING</type><default></default><readonly>true</readonly></property>
+
+      <property><name>Header Diagnostics</name><type>LABEL</type><default>Diagnostics</default></property>
+      <property><name>Debug Mode</name><type>LIST</type><items><item>Off</item><item>On</item></items><default>Off</default><readonly>false</readonly></property>
+      <property><name>Last Commands Received</name><type>STRING</type><default></default><readonly>true</readonly></property>
+			<property>
+				<name>Header Updates</name>
+				<type>LABEL</type>
+				<default>Updates</default>
+			</property>
+			<property>
+				<name>Current Version</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Server Version</name>
+				<type>STRING</type>
+				<default>Not checked yet</default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Available Versions</name>
+				<type>LIST</type>
+				<items>
+					<item>(none)</item>
+				</items>
+				<default>(none)</default>
+			</property>
+			<property>
+				<name>Automatic Updates</name>
+				<type>LIST</type>
+				<items>
+					<item>Off</item>
+					<item>On</item>
+				</items>
+				<default>Off</default>
+			</property>
+			<property>
+				<name>Stable Days</name>
+				<type>RANGED_INTEGER</type>
+				<minimum>0</minimum>
+				<maximum>90</maximum>
+				<default>7</default>
+			</property>
+			<property>
+				<name>Update Status</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+    </properties>
+    <actions>
+      <action><name>Turn On</name><command>Turn On</command><sort_order>0</sort_order></action>
+      <action><name>Turn Off</name><command>Turn Off</command><sort_order>1</sort_order></action>
+      <action><name>Toggle</name><command>Toggle</command><sort_order>2</sort_order></action>
+      <action><name>Set Speed</name><command>Set Speed</command><sort_order>3</sort_order>
+        <params><param><name>SPEED</name><type>RANGED_INTEGER</type><minimum>0</minimum><maximum>4</maximum><default>2</default></param></params>
+      </action>
+      <action><name>Speed Up</name><command>Speed Up</command><sort_order>4</sort_order></action>
+      <action><name>Speed Down</name><command>Speed Down</command><sort_order>5</sort_order></action>
+      <action><name>Identify (flash LED)</name><command>Identify (flash LED)</command><sort_order>6</sort_order></action>
+      <action><name>Refresh Fan List</name><command>Refresh Fan List</command><sort_order>7</sort_order></action>
+			<action>
+				<name>Check for Updates</name>
+				<command>UpdCheck</command>
+			</action>
+			<action>
+				<name>Install Selected Version</name>
+				<command>UpdInstallSelected</command>
+			</action>
+			<action>
+				<name>Update to Latest Stable</name>
+				<command>UpdInstallStable</command>
+			</action>
+    </actions>
+    <commands>
+      <command><name>On</name><description>NAME - Turn On</description></command>
+      <command><name>Off</name><description>NAME - Turn Off</description></command>
+      <command><name>Toggle</name><description>NAME - Toggle</description></command>
+      <command><name>Set Speed</name><description>NAME - Set speed to PARAM1 (0 = off)</description>
+        <params><param><name>SPEED</name><type>RANGED_INTEGER</type><minimum>0</minimum><maximum>4</maximum></param></params>
+      </command>
+      <command><name>Speed Up</name><description>NAME - Speed up</description></command>
+      <command><name>Speed Down</name><description>NAME - Speed down</description></command>
+    </commands>
+  </config>
+</devicedata>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Leviton Smart Breaker</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222;max-width:900px;margin:16px}
+h1{font-size:20px;border-bottom:2px solid #c00;padding-bottom:4px}h2{font-size:16px;margin-top:22px;color:#333}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ccc;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#f2f2f2}code{background:#f4f4f4;padding:1px 4px}.warn{background:#fdecea;border-left:4px solid #c00;padding:8px 10px}
+</style></head><body>
+<h1>Leviton Smart Breaker <small>(THEORY)</small></h1>
+<p>One driver per Leviton smart breaker. It shows up as an on/off <b>light switch</b>, so it works on touchscreens, the app, keypads and in programming.
+<b>Off</b> remotely trips the breaker. <b>On</b> remotely turns it back on (Gen 2 only). Requires the <b>My Leviton Bridge</b> driver.</p>
+
+<div class="warn"><b>Safety:</b> remote off cuts power to everything on the circuit. Think about what's on it (fridge, freezer, sump pump, medical equipment)
+before you put it on a keypad or in a scene. Use <i>Allow Remote Off / Allow Remote On</i> to lock it down.</div>
+
+<h2>Setup</h2>
+<ol>
+<li>Add and log in the <b>My Leviton Bridge</b> agent first (Agents view).</li>
+<li>Easiest: run <b>Auto Setup</b> on the agent, which adds and assigns a driver for every breaker. Or add <b>Leviton Smart Breaker</b> to a room by hand and rename it (e.g. "Hot Tub Breaker").</li>
+<li>Pick the breaker from <b>Breaker</b> (listed as <i>position - name (amps)</i>). If the list is empty, run the <i>Refresh Breaker List</i> action.</li>
+<li>Set <b>Breaker Generation</b> (see below).</li>
+<li>Optional: bind keypad buttons under Connections (Top / Bottom / Toggle Button Link) and set each keypad button's LED behaviour to <b>Follow Connection</b>.</li>
+</ol>
+
+<h2>Breaker Generation</h2>
+<table><tr><th>Setting</th><th>Off</th><th>On</th></tr>
+<tr><td>Auto (from Leviton cloud)</td><td>Yes</td><td>Only if the cloud reports the breaker supports remote on</td></tr>
+<tr><td>Gen 1 (remote off only)</td><td>Yes</td><td>Refused. Fires <i>Remote On Not Supported</i>; turn it back on at the panel</td></tr>
+<tr><td>Gen 2 (remote off and on)</td><td>Yes</td><td>Yes (always tries, even if the cloud doesn't say it's supported)</td></tr></table>
+<p><i>Effective Generation</i> shows what the driver is using. <i>Cloud Reports Remote On</i> shows what Leviton reports.</p>
+
+<h2>Testing in Composer</h2>
+<p>Select the driver and use the <b>Actions</b> tab: <i>Turn On</i>, <i>Turn Off</i> and <i>Toggle</i>.
+The state changes once Leviton confirms it (a few seconds).</p>
+
+<h2>Keypad LEDs</h2>
+<p><b>LED Mode</b> chooses how the LEDs show an <i>on</i> breaker:</p>
+<table><tr><th>LED Mode</th><th>Breaker on</th></tr>
+<tr><td>On/Off</td><td>LED On Color (default blue)</td></tr>
+<tr><td>Power Levels</td><td>Low = LED Low Power Color (green), Medium = LED Medium Power Color (orange), High = LED High Power Color (red)</td></tr></table>
+<p>In both modes an off breaker shows LED Off Color, and a tripped breaker shows LED Tripped Color (flashing).</p>
+<p>Details:</p>
+<table><tr><th>Breaker</th><th>LED</th></tr>
+<tr><td>On</td><td>LED On Color (default blue), steady</td></tr>
+<tr><td>Off (remote off)</td><td>LED Off Color (default off/black)</td></tr>
+<tr><td>Tripped (went off without a remote command)</td><td>LED Tripped Color (default red), flashing if <i>Flash LED When Tripped</i> = Yes</td></tr></table>
+<p>All three button links show the same state. Top = On, Bottom = Trip Off, Toggle = toggle.</p>
+
+<h2>Power levels</h2>
+<table><tr><th>Level</th><th>Power</th></tr>
+<tr><td>Low</td><td>0 W up to <i>Low Max Level</i> (default 100 W)</td></tr>
+<tr><td>Medium</td><td>above Low Max up to <i>Medium Max Level</i> (default 1000 W)</td></tr>
+<tr><td>High</td><td>above Medium Max</td></tr></table>
+<p>When the level changes the driver fires <i>Power Level Low / Medium / High</i>, updates the POWER_LEVEL variable and presses the matching
+<b>Low / Medium / High Power Trigger</b> output (push then click), so you can bind each one to a keypad button or any button-link input.
+Nothing fires on the first reading after a restart or when you change the settings. Power is read every poll (default 30 s), so short spikes between polls aren't seen.
+A tripped breaker reads 0 W, so it also drops to Low.</p>
+
+<h2>Properties</h2>
+<table><tr><th>Property</th><th>Description</th></tr>
+<tr><th colspan="2">Breaker</th></tr>
+<tr><td>Bridge</td><td>Read only. Shows the My Leviton Bridge agent this breaker is linked to (found automatically). If it says Not found, check the agent is added and wait up to a minute.</td></tr>
+<tr><td>Breaker / Breaker ID</td><td>Which breaker this driver controls. The ID is saved, so renaming the breaker in the Leviton app doesn't break it.</td></tr>
+<tr><th colspan="2">Control</th></tr>
+<tr><td>Breaker Generation / Effective Generation</td><td>See above.</td></tr>
+<tr><td>Allow Remote Off / Allow Remote On</td><td>Set to No to block that direction from every source (UI, keypads, programming).</td></tr>
+<tr><th colspan="2">Keypad LEDs</th></tr>
+<tr><td>LED Mode</td><td>On/Off or Power Levels.</td></tr>
+<tr><td>LED On / Off / Low / Medium / High / Tripped Color, Flash LED When Tripped</td><td>See above.</td></tr>
+<tr><th colspan="2">Power Levels</th></tr>
+<tr><td>Low Max Level (W) / Medium Max Level (W)</td><td>Level boundaries. Medium Max is raised to Low Max if set lower.</td></tr>
+<tr><td>Current Power Level</td><td>Low, Medium or High.</td></tr>
+<tr><td>Power Threshold (W)</td><td>0 disables. Otherwise fires Power Above / Below Threshold when the load crosses it (e.g. "dryer finished").</td></tr>
+<tr><th colspan="2">Status (read only)</th></tr>
+<tr><td>Status, State, Power, Current, Voltage, Energy, Breaker Info, Last Update, Last Command Result</td><td>Live data from the bridge. 2-pole breakers show total watts, average amps and leg-to-leg volts.</td></tr>
+<tr><th colspan="2">Diagnostics</th></tr>
+<tr><td>Debug Mode, Last Commands Received</td><td>Last 10 commands from the proxy, keypads and bridge.</td></tr></table>
+
+<h2>Programming</h2>
+<table>
+<tr><th>Events</th><td>Breaker On, Breaker Off, Breaker Tripped, Breaker Turned Off Remotely, Remote On Not Supported, Command Failed,
+Communication Lost, Power Above Threshold, Power Below Threshold, Power Level Low, Power Level Medium, Power Level High. (Standard light events are also available on the proxy.)</td></tr>
+<tr><th>Variables</th><td>BREAKER_ON (bool), BREAKER_STATE (raw Leviton state, e.g. ManualON), REMOTE_STATE (RemoteON / RemoteOFF), POWER_W, CURRENT_A, VOLTAGE_V, POWER_LEVEL (Low / Medium / High), ONLINE</td></tr>
+<tr><th>Commands</th><td>On, Off, Toggle, Start LED Blink, Stop LED Blink (blinks the LED on the breaker so you can find it in the panel), plus the standard light On/Off/Toggle</td></tr>
+</table>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><b>On does nothing</b>: check Effective Generation and Last Command Result. Gen 1 breakers can't be turned on remotely.</li>
+<li><b>Tripped vs. switched off at the panel</b>: Leviton reports both as "off without a remote command", so turning a breaker off by hand also shows as Tripped.</li>
+<li><b>State takes a few seconds</b>: the driver shows the state the cloud confirms, not what was requested. After a command it polls again at 3, 8, 15 and 30 seconds.</li>
+<li><b>LEDs don't change color</b>: set the keypad button's LED behaviour to Follow Connection. Flashing still works on keypads that ignore colors.</li>
+</ul>
+
+<h2>Connections</h2>
+<table><tr><th>ID</th><th>Name</th><th>Class</th></tr>
+<tr><td>1</td><td>My Leviton Device Links</td><td>MY_LEVITON_DEVICES (autobinds to the agent)</td></tr>
+<tr><td>5001</td><td>LIGHT</td><td>LIGHT_V2 (proxy)</td></tr>
+<tr><td>300</td><td>Top Button Link (On)</td><td>BUTTON_LINK</td></tr>
+<tr><td>301</td><td>Bottom Button Link (Trip Off)</td><td>BUTTON_LINK</td></tr>
+<tr><td>302</td><td>Toggle Button Link</td><td>BUTTON_LINK</td></tr>
+<tr><td>310</td><td>Low Power Trigger (output)</td><td>BUTTON_LINK</td></tr>
+<tr><td>311</td><td>Medium Power Trigger (output)</td><td>BUTTON_LINK</td></tr>
+<tr><td>312</td><td>High Power Trigger (output)</td><td>BUTTON_LINK</td></tr></table>
+
+<h2>Updates</h2>
+<p>This driver checks <a href="https://github.com/theoryav/control4-leviton">github.com/theoryav/control4-leviton</a> for new versions.
+<b>Current Version</b> is the installed version and <b>Server Version</b> the newest stable release. <b>Available Versions</b> lists every newer
+release with its status (beta, stable...); pick one and run <b>Install Selected Version</b>, or run <b>Update to Latest Stable</b>.
+<b>Automatic Updates</b> is Off by default; when On, stable releases install between 2 and 5 AM once they have been stable for <b>Stable Days</b>,
+and critical releases install straight away. Every download is checked against its SHA-256 before it is installed. <b>Update Status</b> shows the last result.</p>
+<h2>Driver Hub</h2>
+<p>If the THEORY Driver Hub agent is installed, this driver registers with it, sends its log lines while the hub is listening, and offers
+read-only reports to an AI assistant through the hub. Account details are never sent. Without the hub nothing is sent.</p>
+<h2>Version history</h2>
+<table><tr><td>2026.12.30.1</td><td>2026-12-30</td><td>First release on GitHub with date-based versions. GitHub updates (Updates properties and actions), Driver Hub Device Report. Finds the bridge as my_leviton_bridge (and the older name). Debug Mode switches itself off after 10 minutes.</td></tr>
+<tr><td>2.4.3</td><td>2026-12-30</td><td>Finds the bridge under its new name my_leviton_bridge (still finds the older theory_my_leviton_bridge).</td></tr>
+<tr><td>2.4.2</td><td>2026-12-30</td><td>Debug Mode now switches itself off after 10 minutes instead of 2 hours.</td></tr>
+<tr><td>2.4.1</td><td>2026-10-24</td><td>Debug Mode is Off by default and always switches itself off after 2 hours (also after a restart). Last Commands Received is only recorded while Debug Mode is On.</td></tr>
+<tr><td>2.4.0</td><td>2026-10-23</td><td>Back to a switch-style light (On/Off, no slider). Composer On/Off is on the driver Actions tab.</td></tr>
+<tr><td>2.3.0</td><td>2026-10-22</td><td>Light proxy set up dimmer-style (same as the THEORY countdown driver) so Composer shows On/Off; any level above 0 = On, 0 = Off. On level pinned to 100.</td></tr>
+<tr><td>2.2.0</td><td>2026-10-22</td><td>Turn On / Turn Off / Toggle actions and On / Off / Toggle commands; voltage fixes come from bridge 2.1.0.</td></tr>
+<tr><td>2.1.0</td><td>2026-10-22</td><td>Power levels (Low/Medium/High) with LED colors, events, POWER_LEVEL variable and trigger outputs; LED Mode option; On/Off available in Composer's light control.</td></tr>
+<tr><td>2.0.0</td><td>2026-10-22</td><td>Works with the rebuilt theory_my_leviton_bridge agent.</td></tr>
+<tr><td>1.2.0</td><td>2026-10-22</td><td>Autobind link to the agent; accepts assignment from Auto Setup.</td></tr>
+<tr><td>1.1.0</td><td>2026-10-22</td><td>Finds the bridge agent automatically; Bridge property is now read only.</td></tr>
+<tr><td>1.0.0</td><td>2026-10-21</td><td>First release: on/off switch, Gen 1/Gen 2 setting, keypad LEDs with tripped flash, power events.</td></tr></table>
+</body></html>

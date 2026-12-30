@@ -1,0 +1,239 @@
+<devicedata>
+  <copyright>Copyright 2026 THEORY. All rights reserved.</copyright>
+  <creator>Steven Stogrin</creator>
+  <manufacturer>THEORY</manufacturer>
+  <name>Leviton Smart Breaker</name>
+  <model>Leviton Smart Breaker</model>
+  <created>10/21/2026 12:00</created>
+  <modified>12/30/2026 04:00 PM</modified>
+  <version>2026123001</version>
+  <control>lua_gen</control>
+  <controlmethod>IP</controlmethod>
+  <driver>DriverWorks</driver>
+  <composer_categories><category>Lighting</category></composer_categories>
+  <proxies qty="1">
+    <proxy proxybindingid="5001" name="Leviton Smart Breaker">light_v2</proxy>
+  </proxies>
+  <capabilities>
+    <dimmer>False</dimmer>
+    <set_level>False</set_level>
+    <ramp_level>False</ramp_level>
+    <on_off>True</on_off>
+    <min_max>False</min_max>
+    <click_rates>False</click_rates>
+    <hold_rates>False</hold_rates>
+    <cold_start>False</cold_start>
+    <has_leds>False</has_leds>
+    <supports_target>False</supports_target>
+    <hide_proxy_properties>True</hide_proxy_properties>
+    <hide_proxy_events>False</hide_proxy_events>
+    <reduced_als_support>True</reduced_als_support>
+    <advanced_scene_support>False</advanced_scene_support>
+    <buttons_are_virtual>False</buttons_are_virtual>
+  </capabilities>
+  <connections>
+    <connection>
+      <id>1</id><facing>6</facing><connectionname>My Leviton Device Links</connectionname><type>1</type>
+      <consumer>True</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>True</linelevel>
+      <classes><class><classname>MY_LEVITON_DEVICES</classname><autobind>True</autobind></class></classes>
+    </connection>
+    <connection>
+      <id>5001</id><facing>6</facing><connectionname>LIGHT</connectionname><type>2</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>LIGHT_V2</classname></class></classes>
+    </connection>
+    <connection>
+      <id>300</id><facing>6</facing><connectionname>Top Button Link (On)</connectionname><type>1</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>301</id><facing>6</facing><connectionname>Bottom Button Link (Trip Off)</connectionname><type>1</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>302</id><facing>6</facing><connectionname>Toggle Button Link</connectionname><type>1</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>310</id><facing>6</facing><connectionname>Low Power Trigger</connectionname><type>1</type>
+      <consumer>True</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>311</id><facing>6</facing><connectionname>Medium Power Trigger</connectionname><type>1</type>
+      <consumer>True</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+    <connection>
+      <id>312</id><facing>6</facing><connectionname>High Power Trigger</connectionname><type>1</type>
+      <consumer>True</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>BUTTON_LINK</classname></class></classes>
+    </connection>
+  </connections>
+  <events>
+    <event><id>1</id><name>Breaker On</name><description>NAME turned on</description></event>
+    <event><id>2</id><name>Breaker Off</name><description>NAME turned off (any reason)</description></event>
+    <event><id>3</id><name>Breaker Tripped</name><description>NAME went off without a remote command (trip or manual)</description></event>
+    <event><id>4</id><name>Breaker Turned Off Remotely</name><description>NAME was turned off by a remote command</description></event>
+    <event><id>5</id><name>Remote On Not Supported</name><description>An On command was refused because NAME is set to Gen 1</description></event>
+    <event><id>6</id><name>Command Failed</name><description>A command to NAME failed</description></event>
+    <event><id>7</id><name>Communication Lost</name><description>The My Leviton Bridge went offline</description></event>
+    <event><id>8</id><name>Power Above Threshold</name><description>NAME power rose above the Power Threshold</description></event>
+    <event><id>9</id><name>Power Below Threshold</name><description>NAME power fell below the Power Threshold</description></event>
+    <event><id>10</id><name>Power Level Low</name><description>NAME power dropped into the Low level</description></event>
+    <event><id>11</id><name>Power Level Medium</name><description>NAME power moved into the Medium level</description></event>
+    <event><id>12</id><name>Power Level High</name><description>NAME power rose into the High level</description></event>
+  </events>
+  <config>
+    <script file="driver.lua" encryption="0"/>
+    <documentation file="www/documentation.html"/>
+    <properties>
+      <property><name>Header Breaker</name><type>LABEL</type><default>Breaker</default></property>
+      <property><name>Bridge</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Breaker</name><type>DYNAMIC_LIST</type><default></default><readonly>false</readonly></property>
+      <property><name>Breaker ID</name><type>STRING</type><default></default><readonly>true</readonly></property>
+
+      <property><name>Header Control</name><type>LABEL</type><default>Control</default></property>
+      <property>
+        <name>Breaker Generation</name><type>LIST</type>
+        <items>
+          <item>Auto (from Leviton cloud)</item>
+          <item>Gen 1 (remote off only)</item>
+          <item>Gen 2 (remote off and on)</item>
+        </items>
+        <default>Auto (from Leviton cloud)</default><readonly>false</readonly>
+      </property>
+      <property><name>Effective Generation</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property>
+        <name>Allow Remote Off</name><type>LIST</type>
+        <items><item>Yes</item><item>No</item></items><default>Yes</default><readonly>false</readonly>
+      </property>
+      <property>
+        <name>Allow Remote On</name><type>LIST</type>
+        <items><item>Yes</item><item>No</item></items><default>Yes</default><readonly>false</readonly>
+      </property>
+
+      <property><name>Header Keypad LEDs</name><type>LABEL</type><default>Keypad LEDs</default></property>
+      <property>
+        <name>LED Mode</name><type>LIST</type>
+        <items><item>On/Off</item><item>Power Levels</item></items>
+        <default>On/Off</default><readonly>false</readonly>
+      </property>
+      <property><name>LED On Color</name><type>COLOR_SELECTOR</type><default>0,0,255</default><readonly>false</readonly></property>
+      <property><name>LED Off Color</name><type>COLOR_SELECTOR</type><default>0,0,0</default><readonly>false</readonly></property>
+      <property><name>LED Low Power Color</name><type>COLOR_SELECTOR</type><default>0,255,0</default><readonly>false</readonly></property>
+      <property><name>LED Medium Power Color</name><type>COLOR_SELECTOR</type><default>255,165,0</default><readonly>false</readonly></property>
+      <property><name>LED High Power Color</name><type>COLOR_SELECTOR</type><default>255,0,0</default><readonly>false</readonly></property>
+      <property><name>LED Tripped Color</name><type>COLOR_SELECTOR</type><default>255,0,0</default><readonly>false</readonly></property>
+      <property>
+        <name>Flash LED When Tripped</name><type>LIST</type>
+        <items><item>Yes</item><item>No</item></items><default>Yes</default><readonly>false</readonly>
+      </property>
+
+      <property><name>Header Power</name><type>LABEL</type><default>Power Levels</default></property>
+      <property><name>Low Max Level (W)</name><type>RANGED_INTEGER</type><minimum>0</minimum><maximum>20000</maximum><default>100</default><readonly>false</readonly></property>
+      <property><name>Medium Max Level (W)</name><type>RANGED_INTEGER</type><minimum>0</minimum><maximum>20000</maximum><default>1000</default><readonly>false</readonly></property>
+      <property><name>Current Power Level</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property>
+        <name>Power Threshold (W)</name><type>RANGED_INTEGER</type>
+        <minimum>0</minimum><maximum>20000</maximum><default>0</default><readonly>false</readonly>
+      </property>
+
+      <property><name>Header Status</name><type>LABEL</type><default>Status</default></property>
+      <property><name>Status</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>State</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Power (W)</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Current (A)</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Voltage (V)</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Energy (kWh)</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Cloud Reports Remote On</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Breaker Info</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Last Update</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Last Command Result</name><type>STRING</type><default></default><readonly>true</readonly></property>
+
+      <property><name>Header Diagnostics</name><type>LABEL</type><default>Diagnostics</default></property>
+      <property>
+        <name>Debug Mode</name><type>LIST</type>
+        <items><item>Off</item><item>On</item></items><default>Off</default><readonly>false</readonly>
+      </property>
+      <property><name>Last Commands Received</name><type>STRING</type><default></default><readonly>true</readonly></property>
+			<property>
+				<name>Header Updates</name>
+				<type>LABEL</type>
+				<default>Updates</default>
+			</property>
+			<property>
+				<name>Current Version</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Server Version</name>
+				<type>STRING</type>
+				<default>Not checked yet</default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Available Versions</name>
+				<type>LIST</type>
+				<items>
+					<item>(none)</item>
+				</items>
+				<default>(none)</default>
+			</property>
+			<property>
+				<name>Automatic Updates</name>
+				<type>LIST</type>
+				<items>
+					<item>Off</item>
+					<item>On</item>
+				</items>
+				<default>Off</default>
+			</property>
+			<property>
+				<name>Stable Days</name>
+				<type>RANGED_INTEGER</type>
+				<minimum>0</minimum>
+				<maximum>90</maximum>
+				<default>7</default>
+			</property>
+			<property>
+				<name>Update Status</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+    </properties>
+    <actions>
+      <action><name>Turn On</name><command>Turn On</command><sort_order>0</sort_order></action>
+      <action><name>Turn Off</name><command>Turn Off</command><sort_order>1</sort_order></action>
+      <action><name>Toggle</name><command>Toggle</command><sort_order>2</sort_order></action>
+      <action><name>Blink Breaker LED</name><command>Blink Breaker LED</command><sort_order>3</sort_order></action>
+      <action><name>Stop Blinking Breaker LED</name><command>Stop Blinking Breaker LED</command><sort_order>4</sort_order></action>
+      <action><name>Refresh Breaker List</name><command>Refresh Breaker List</command><sort_order>5</sort_order></action>
+			<action>
+				<name>Check for Updates</name>
+				<command>UpdCheck</command>
+			</action>
+			<action>
+				<name>Install Selected Version</name>
+				<command>UpdInstallSelected</command>
+			</action>
+			<action>
+				<name>Update to Latest Stable</name>
+				<command>UpdInstallStable</command>
+			</action>
+    </actions>
+    <commands>
+      <command><name>On</name><description>NAME - Turn On (Gen 2 only)</description></command>
+      <command><name>Off</name><description>NAME - Turn Off (remote trip)</description></command>
+      <command><name>Toggle</name><description>NAME - Toggle</description></command>
+      <command><name>Start LED Blink</name><description>NAME - Blink the breaker LED (to find it in the panel)</description></command>
+      <command><name>Stop LED Blink</name><description>NAME - Stop blinking the breaker LED</description></command>
+    </commands>
+  </config>
+</devicedata>

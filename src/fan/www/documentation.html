@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Leviton Smart Fan</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222;max-width:900px;margin:16px}
+h1{font-size:20px;border-bottom:2px solid #c00;padding-bottom:4px}h2{font-size:16px;margin-top:22px;color:#333}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ccc;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#f2f2f2}code{background:#f4f4f4;padding:1px 4px}
+</style></head><body>
+<h1>Leviton Smart Fan <small>(THEORY)</small></h1>
+<p>One driver per Leviton <b>Decora Smart Wi-Fi fan speed controller</b> (D24SF, DW4SF). Uses the Control4 <b>fan</b> proxy with 4 speeds
+(Low, Medium Low, Medium High, High). Requires the <b>My Leviton Bridge</b> agent.</p>
+<h2>Setup</h2>
+<ol><li>Install <code>leviton_smart_fan.c4z</code>.</li>
+<li>On the bridge pick an <b>Auto Setup Room</b> and run <b>Auto Setup Fans</b>, or add the driver to a room and pick the device in <b>Fan Control</b>.</li>
+<li>Optional keypad links: Top (On), Bottom (Off), Toggle.</li></ol>
+<h2>Testing in Composer</h2><p>Use the driver's <b>Actions</b> tab: Turn On, Turn Off, Toggle, Set Speed, Speed Up, Speed Down.</p>
+<h2>Behaviour</h2><ul>
+<li>Leviton reports fan speed as a 0-100 level. Speed 1 = 25, 2 = 50, 3 = 75, 4 = 100.</li>
+<li><b>On Speed</b>: <i>Last Speed</i> turns the fan back on at whatever speed it last ran; 1-4 always turns it on at that speed. The fan proxy's preset (DESIGNATE_PRESET) sets this too.</li>
+<li>Speed Down from speed 1 turns the fan off; Speed Up stops at 4.</li></ul>
+<h2>Programming</h2><table>
+<tr><th>Events</th><td>Fan On, Fan Off, Speed Changed, Fan Offline, Fan Online, Command Failed, Communication Lost (plus the fan proxy's own events)</td></tr>
+<tr><th>Variables</th><td>FAN_ON, FAN_SPEED (0-4), ONLINE</td></tr>
+<tr><th>Commands</th><td>On, Off, Toggle, Set Speed, Speed Up, Speed Down (plus the fan proxy's commands)</td></tr></table>
+<h2>Connections</h2><table><tr><th>ID</th><th>Name</th><th>Class</th></tr>
+<tr><td>1</td><td>My Leviton Device Links</td><td>MY_LEVITON_DEVICES (autobinds to the agent)</td></tr>
+<tr><td>5001</td><td>FAN</td><td>FAN (fan proxy)</td></tr>
+<tr><td>300 / 301 / 302</td><td>Top (On) / Bottom (Off) / Toggle Button Link</td><td>BUTTON_LINK</td></tr></table>
+<h2>Updates</h2>
+<p>This driver checks <a href="https://github.com/theoryav/control4-leviton">github.com/theoryav/control4-leviton</a> for new versions.
+<b>Current Version</b> is the installed version and <b>Server Version</b> the newest stable release. <b>Available Versions</b> lists every newer
+release with its status (beta, stable...); pick one and run <b>Install Selected Version</b>, or run <b>Update to Latest Stable</b>.
+<b>Automatic Updates</b> is Off by default; when On, stable releases install between 2 and 5 AM once they have been stable for <b>Stable Days</b>,
+and critical releases install straight away. Every download is checked against its SHA-256 before it is installed. <b>Update Status</b> shows the last result.</p>
+<h2>Driver Hub</h2>
+<p>If the THEORY Driver Hub agent is installed, this driver registers with it, sends its log lines while the hub is listening, and offers
+read-only reports to an AI assistant through the hub. Account details are never sent. Without the hub nothing is sent.</p>
+<h2>Version history</h2><table><tr><td>2026.12.30.1</td><td>2026-12-30</td><td>First release on GitHub with date-based versions. GitHub updates (Updates properties and actions), Driver Hub Device Report. Finds the bridge as my_leviton_bridge (and the older name). Debug Mode switches itself off after 10 minutes.</td></tr>
+<tr><td>1.0.3</td><td>2026-12-30</td><td>Finds the bridge under its new name my_leviton_bridge (still finds the older theory_my_leviton_bridge).</td></tr>
+<tr><td>1.0.2</td><td>2026-12-30</td><td>Debug Mode now switches itself off after 10 minutes instead of 2 hours.</td></tr>
+<tr><td>1.0.1</td><td>2026-10-24</td><td>Debug Mode is Off by default and always switches itself off after 2 hours (also after a restart). Last Commands Received is only recorded while Debug Mode is On.</td></tr>
+<tr><td>1.0.0</td><td>2026-10-22</td><td>First release. Requires My Leviton Bridge 2.3.0 or later.</td></tr></table>
+</body></html>

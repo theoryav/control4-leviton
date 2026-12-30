@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Leviton Smart Dimmer</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222;max-width:900px;margin:16px}
+h1{font-size:20px;border-bottom:2px solid #c00;padding-bottom:4px}h2{font-size:16px;margin-top:22px;color:#333}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ccc;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#f2f2f2}code{background:#f4f4f4;padding:1px 4px}
+</style></head><body>
+<h1>Leviton Smart Dimmer <small>(THEORY)</small></h1>
+<p>One driver per Leviton <b>Decora Smart Wi-Fi dimmer</b>: D26HD, DW6HD, DN6HD, DW1KD, DWVAA, D2ELV (ELV), plug-in dimmers D23LP and DW3HL,
+and the D2MSD motion-sensing dimmer. It shows up as a dimmable light. Requires the <b>My Leviton Bridge</b> agent.</p>
+<h2>Setup</h2>
+<ol><li>Install <code>leviton_smart_dimmer.c4z</code>.</li>
+<li>On the bridge pick an <b>Auto Setup Room</b> and run <b>Auto Setup Dimmers</b>, or add the driver to a room and pick the device in <b>Dimmer</b>.</li>
+<li>Optional keypad links: Top (On), Bottom (Off), Toggle; set the keypad button LED to <b>Follow Connection</b>.</li></ol>
+<h2>Testing in Composer</h2><p>Use the light's On/Off control, or the driver's <b>Actions</b> tab: Turn On, Turn Off, Toggle, Set Level.</p>
+<h2>Behaviour</h2><ul>
+<li><b>On</b> turns the dimmer on at its own preset level (set in the Leviton app). Setting a level sends that brightness; 0 turns it off.</li>
+<li>Slider drags are combined into one command (the last level within 0.4 s) so the cloud isn't flooded.</li>
+<li>Fade rates, minimum/maximum levels and bulb type are set in the Leviton app; the dimmer applies them itself.</li>
+<li>Changes made at the dimmer or in the Leviton app show up at the next bridge poll.</li>
+<li><b>Motion dimmers (D2MSD)</b>: occupancy is read on every poll (default 30 s), so Motion Detected / Motion Cleared can lag by up to one poll. Use it for "is the room occupied" logic, not instant triggers.</li></ul>
+<h2>Programming</h2><table>
+<tr><th>Events</th><td>Light On, Light Off, Level Changed, Motion Detected, Motion Cleared, Dimmer Offline, Dimmer Online, Command Failed, Communication Lost</td></tr>
+<tr><th>Variables</th><td>LIGHT_ON, LIGHT_LEVEL (0-100), MOTION_OCCUPIED, ONLINE</td></tr>
+<tr><th>Commands</th><td>On, Off, Toggle, Set Level (plus the standard light commands)</td></tr></table>
+<h2>Connections</h2><table><tr><th>ID</th><th>Name</th><th>Class</th></tr>
+<tr><td>1</td><td>My Leviton Device Links</td><td>MY_LEVITON_DEVICES (autobinds to the agent)</td></tr>
+<tr><td>5001</td><td>LIGHT</td><td>LIGHT_V2 (dimmer)</td></tr>
+<tr><td>300 / 301 / 302</td><td>Top (On) / Bottom (Off) / Toggle Button Link</td><td>BUTTON_LINK</td></tr></table>
+<h2>Updates</h2>
+<p>This driver checks <a href="https://github.com/theoryav/control4-leviton">github.com/theoryav/control4-leviton</a> for new versions.
+<b>Current Version</b> is the installed version and <b>Server Version</b> the newest stable release. <b>Available Versions</b> lists every newer
+release with its status (beta, stable...); pick one and run <b>Install Selected Version</b>, or run <b>Update to Latest Stable</b>.
+<b>Automatic Updates</b> is Off by default; when On, stable releases install between 2 and 5 AM once they have been stable for <b>Stable Days</b>,
+and critical releases install straight away. Every download is checked against its SHA-256 before it is installed. <b>Update Status</b> shows the last result.</p>
+<h2>Driver Hub</h2>
+<p>If the THEORY Driver Hub agent is installed, this driver registers with it, sends its log lines while the hub is listening, and offers
+read-only reports to an AI assistant through the hub. Account details are never sent. Without the hub nothing is sent.</p>
+<h2>Version history</h2><table><tr><td>2026.12.30.1</td><td>2026-12-30</td><td>First release on GitHub with date-based versions. GitHub updates (Updates properties and actions), Driver Hub Device Report. Finds the bridge as my_leviton_bridge (and the older name). Debug Mode switches itself off after 10 minutes.</td></tr>
+<tr><td>1.0.3</td><td>2026-12-30</td><td>Finds the bridge under its new name my_leviton_bridge (still finds the older theory_my_leviton_bridge).</td></tr>
+<tr><td>1.0.2</td><td>2026-12-30</td><td>Debug Mode now switches itself off after 10 minutes instead of 2 hours.</td></tr>
+<tr><td>1.0.1</td><td>2026-10-24</td><td>Debug Mode is Off by default and always switches itself off after 2 hours (also after a restart). Last Commands Received is only recorded while Debug Mode is On.</td></tr>
+<tr><td>1.0.0</td><td>2026-10-22</td><td>First release. Requires My Leviton Bridge 2.3.0 or later.</td></tr></table>
+</body></html>

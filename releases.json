@@ -1,0 +1,40 @@
+{
+  "family": "leviton",
+  "releases": [
+    {
+      "version": "2026.12.30.1",
+      "status": "beta",
+      "critical": false,
+      "published": "2026-12-30",
+      "stable_since": null,
+      "notes": "First GitHub release. Date-based versions, GitHub updates, Driver Hub reports. The bridge is now my_leviton_bridge.c4z: add it as a new agent, then delete any older My Leviton Bridge. Debug Mode switches itself off after 10 minutes.",
+      "files": {
+        "leviton_smart_breaker.c4z": {
+          "version": "2026.12.30.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.30.1/leviton_smart_breaker.c4z",
+          "sha256": "cc38f6b63eba81fc1a412f07e5df44b940fd7b0b6d3d08240a89b53858d975a8"
+        },
+        "leviton_smart_dimmer.c4z": {
+          "version": "2026.12.30.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.30.1/leviton_smart_dimmer.c4z",
+          "sha256": "21cf5220f31dfbaec1ba07add2e7f1d63b72002dfd31c61d0c59ef5c2256cc14"
+        },
+        "leviton_smart_fan.c4z": {
+          "version": "2026.12.30.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.30.1/leviton_smart_fan.c4z",
+          "sha256": "f12133b287d101f0c76970ded1dd337a13b20c1a4e7a8bc9e4b454264411cfc0"
+        },
+        "leviton_smart_outlet.c4z": {
+          "version": "2026.12.30.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.30.1/leviton_smart_outlet.c4z",
+          "sha256": "790a0166304a4d0c3011b0471adec0cfcec4f2372cb8c06233bbee098c8e6770"
+        },
+        "my_leviton_bridge.c4z": {
+          "version": "2026.12.30.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.30.1/my_leviton_bridge.c4z",
+          "sha256": "c48a498ad148cb531e1848d9649852d7a03b0c7725ada372fc1347a7f3862b41"
+        }
+      }
+    }
+  ]
+}
