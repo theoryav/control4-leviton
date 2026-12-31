@@ -34,6 +34,10 @@ Composer shows the same build as the integer `YYYYMMDDNN` (for example 202612300
 - **Automatic updates** from this repo (see [Updates](#updates)).
 - **Driver Hub reports**: when the THEORY Driver Hub agent is installed, each driver registers with it and offers read-only reports (see [Driver Hub](#driver-hub)).
 
+## Graphics
+
+These drivers use Control4's built-in icons, so there are no custom icons to show yet. Once custom icons are added, run `python3 tools/icon_sheet.py` to build `docs/icons.png` and show it here.
+
 ## Tested equipment
 
 Confirmed working on real hardware. Versions are the driver versions it was tested with.
