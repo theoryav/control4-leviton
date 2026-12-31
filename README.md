@@ -11,11 +11,11 @@ switches, dimmers and fan speed controls. They connect through the My Leviton cl
 
 | Driver | File | Type | Version | What it does |
 |---|---|---|---|---|
-| My Leviton Bridge | `my_leviton_bridge.c4z` | Agent | 2026.12.31.1 | Signs in to My Leviton (two-factor supported), finds hubs, breakers and Decora devices, polls them and sends commands for every device driver |
-| Leviton Smart Breaker | `leviton_smart_breaker.c4z` | Light (`light_v2`, switch style) | 2026.12.31.1 | One per smart breaker. Off trips the breaker remotely, On turns it back on (Gen 2). Power, current, voltage and energy |
-| Leviton Smart Outlet | `leviton_smart_outlet.c4z` | Light (`light_v2`, switch style) | 2026.12.31.1 | One per Decora Wi-Fi outlet, plug-in, GFCI or on/off switch. GFCI status, silence buzzer, identify |
-| Leviton Smart Dimmer | `leviton_smart_dimmer.c4z` | Light (`light_v2`, dimmer) | 2026.12.31.1 | One per Decora Wi-Fi dimmer, including the motion-sensing dimmer (occupancy) |
-| Leviton Smart Fan | `leviton_smart_fan.c4z` | Fan (`fan`) | 2026.12.31.1 | One per Decora fan speed control, 4 speeds |
+| My Leviton Bridge | `my_leviton_bridge.c4z` | Agent | 2026.12.31.2 | Signs in to My Leviton (two-factor supported), finds hubs, breakers and Decora devices, polls them and sends commands for every device driver |
+| Leviton Smart Breaker | `leviton_smart_breaker.c4z` | Light (`light_v2`, switch style) | 2026.12.31.2 | One per smart breaker. Off trips the breaker remotely, On turns it back on (Gen 2). Power, current, voltage and energy |
+| Leviton Smart Outlet | `leviton_smart_outlet.c4z` | Light (`light_v2`, switch style) | 2026.12.31.2 | One per Decora Wi-Fi outlet, plug-in, GFCI or on/off switch. GFCI status, silence buzzer, identify |
+| Leviton Smart Dimmer | `leviton_smart_dimmer.c4z` | Light (`light_v2`, dimmer) | 2026.12.31.2 | One per Decora Wi-Fi dimmer, including the motion-sensing dimmer (occupancy) |
+| Leviton Smart Fan | `leviton_smart_fan.c4z` | Fan (`fan`) | 2026.12.31.2 | One per Decora fan speed control, 4 speeds |
 
 Versions are dates: `YYYY.MM.DD.N` is the build date and the build number that day.
 Composer shows the same build as the integer `YYYYMMDDNN` (for example 2026123001).
@@ -152,6 +152,8 @@ zip -r ../../my_leviton_bridge.c4z driver.xml driver.lua hub_reporter.lua theory
 Simulated tests (Lua 5.1, the version Control4 uses): `lua5.1 src/test_harness.lua`
 
 New releases are added to `releases.json` with `tools/releases.py` (run it with `--help`).
+
+Documentation: each driver's Documentation tab (`src/<driver>/www/documentation.html`) is made by `python3 tools/docgen.py` from `src/<driver>/doc.yaml`, driver.xml and driver.lua. Edit doc.yaml, not the HTML. Run `python3 tools/docgen.py --check` before every build: it fails if any property, action, command, event, variable or connection is not documented, or if the version history doesn't match the driver's version.
 
 ## Licence
 

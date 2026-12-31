@@ -2,6 +2,41 @@
   "family": "leviton",
   "releases": [
     {
+      "version": "2026.12.31.2",
+      "status": "beta",
+      "critical": false,
+      "published": "2026-12-31",
+      "stable_since": null,
+      "notes": "Documentation only: each driver's Documentation tab now uses the same layout, with every property, action, command, event, variable and connection listed and explained. Nothing else changed. Installs as an update.",
+      "files": {
+        "leviton_smart_breaker.c4z": {
+          "version": "2026.12.31.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.2/leviton_smart_breaker.c4z",
+          "sha256": "b102546ee52f09682359ce7d42edbde8506d4cfa8a56fc2c510ed441b568f1b3"
+        },
+        "leviton_smart_dimmer.c4z": {
+          "version": "2026.12.31.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.2/leviton_smart_dimmer.c4z",
+          "sha256": "cb0b92d11ecf3b4bc1b16e58097a17b6f4e95d42776a6970ae5a7ea5aef35799"
+        },
+        "leviton_smart_fan.c4z": {
+          "version": "2026.12.31.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.2/leviton_smart_fan.c4z",
+          "sha256": "d040b2e95adc3c9294578878c6c0594fa006aab0812561206d6275475c96b563"
+        },
+        "leviton_smart_outlet.c4z": {
+          "version": "2026.12.31.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.2/leviton_smart_outlet.c4z",
+          "sha256": "c8a9611ccf8e3990a21ba7156ec1ac64bb9f82e35aa8836c1c229c66d4f483b8"
+        },
+        "my_leviton_bridge.c4z": {
+          "version": "2026.12.31.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.2/my_leviton_bridge.c4z",
+          "sha256": "401a404724b66bdd407907173c8d0c2bb5be15d554d9470fa0c85f1e7ebb3a69"
+        }
+      }
+    },
+    {
       "version": "2026.12.31.1",
       "status": "beta",
       "critical": false,

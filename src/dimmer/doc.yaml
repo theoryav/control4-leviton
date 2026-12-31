@@ -1,0 +1,78 @@
+summary: |
+  <p>One driver per Leviton <b>Decora Smart Wi-Fi dimmer</b>: D26HD, DW6HD, DN6HD, DW1KD, DWVAA, D2ELV (ELV), plug-in dimmers D23LP and DW3HL,
+  and the D2MSD motion-sensing dimmer. It shows up as a dimmable light. Requires the <b>My Leviton Bridge</b> agent.</p>
+setup: |
+  <ol><li>Install <code>leviton_smart_dimmer.c4z</code>.</li>
+  <li>On the bridge pick an <b>Auto Setup Room</b> and run <b>Auto Setup Dimmers</b>, or add the driver to a room and pick the device in <b>Dimmer</b>.</li>
+  <li>Optional keypad links: Top (On), Bottom (Off), Toggle; set the keypad button LED to <b>Follow Connection</b>.</li></ol>
+sections:
+- heading: How it works
+  html: |
+    <ul>
+    <li><b>On</b> turns the dimmer on at its own preset level (set in the Leviton app). Setting a level sends that brightness; 0 turns it off.</li>
+    <li>Slider drags are combined into one command (the last level within 0.4 s) so the cloud isn't flooded.</li>
+    <li>Fade rates, minimum/maximum levels and bulb type are set in the Leviton app; the dimmer applies them itself.</li>
+    <li>Changes made at the dimmer or in the Leviton app show up at the next bridge poll.</li>
+    <li><b>Motion dimmers (D2MSD)</b>: occupancy is read on every poll (default 30 s), so Motion Detected / Motion Cleared can lag by up to one poll. Use it for "is the room occupied" logic, not instant triggers.</li></ul>
+properties:
+  Bridge: The My Leviton Bridge agent this driver is linked to (found automatically).
+  Dimmer: Which dimmer this driver controls. Empty? Run <b>Refresh Dimmer List</b>.
+  Dimmer ID: Saved id of the chosen dimmer, so renaming it in the Leviton app doesn't break the link.
+  LED On Color: Keypad LED color while it is on.
+  LED Off Color: Keypad LED color while it is off.
+  Status: Link state with the bridge and the device.
+  State: Current state, as Leviton confirms it.
+  Motion: Occupied or Vacant, on dimmers with a motion sensor.
+  Device Info: Model, firmware and connection details from Leviton.
+  Last Update: Time of the last reading.
+  Last Command Result: What happened to the last command.
+  Last Commands Received: The last 10 commands from the proxy, keypads and bridge. Recorded only while Debug Mode is On.
+actions:
+  Turn On: Turns it on. The state changes once Leviton confirms it, after a few seconds.
+  Turn Off: Turns it off.
+  Toggle: Turns it off, or on if it is off.
+  Set Level: Sets the brightness in percent.
+  Identify (flash LED): Flashes the LED on the device, so you can find it.
+  Refresh Dimmer List: Reads the dimmer list from the bridge again.
+commands:
+  'On': Turns it on.
+  'Off': Turns it off.
+  Toggle: Turns it off, or on if it is off.
+  Set Level: Sets the brightness in percent. 0 turns it off.
+events:
+  Light On: The light turns on, from anywhere.
+  Light Off: The light turns off.
+  Command Failed: A command could not be sent or Leviton refused it. Last Command Result says why.
+  Dimmer Offline: Leviton reports the device offline (no power or no Wi-Fi).
+  Dimmer Online: Leviton reports the device online again.
+  Communication Lost: The bridge stops getting readings for this device.
+  Level Changed: The brightness changes while on.
+  Motion Detected: The motion sensor becomes occupied (motion dimmers).
+  Motion Cleared: The motion sensor becomes vacant.
+variables:
+  LIGHT_ON: True while the light is on.
+  LIGHT_LEVEL: Brightness in percent.
+  MOTION_OCCUPIED: True while the motion sensor is occupied.
+  ONLINE: True while the device is online.
+connections:
+  My Leviton Device Links: Link to the My Leviton Bridge agent. Binds itself.
+  LIGHT: The dimmer on Navigators and in programming.
+  Top Button Link (On): 'Keypad button link: a press turns it on. LED shows the state.'
+  Bottom Button Link (Off): 'Keypad button link: a press turns it off. LED shows the state.'
+  Toggle Button Link: 'Keypad button link: a press toggles it. LED shows the state.'
+connections_note: <p>Set the keypad button's LED behavior to Follow Connection.</p>
+troubleshooting: |
+  <ul>
+  <li><b>The dimmer list is empty</b>: check that the My Leviton Bridge is signed in and shows the device, then run <b>Refresh Dimmer List</b>.</li>
+  <li><b>State takes a few seconds</b>: the driver shows the state Leviton confirms, not what was asked for.</li>
+  <li><b>A command does nothing</b>: check <b>Status</b> and <b>Last Command Result</b>. Turn Debug Mode on and send the Lua output when reporting a problem.</li>
+  <li><b>LEDs don't change color</b>: set the keypad button's LED behavior to Follow Connection.</li>
+  </ul>
+history:
+- '2026.12.31.2: Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.'
+- '2026.12.31.1: Own Composer icons (16 and 32 px).'
+- '2026.12.30.1: First release on GitHub with date-based versions. GitHub updates (Updates properties and actions), Driver Hub Device Report. Finds the bridge as my_leviton_bridge (and the older name). Debug Mode switches itself off after 10 minutes.'
+- '1.0.3 (2026-12-30): Finds the bridge under its new name my_leviton_bridge (still finds the older theory_my_leviton_bridge).'
+- '1.0.2 (2026-12-30): Debug Mode now switches itself off after 10 minutes instead of 2 hours.'
+- '1.0.1 (2026-10-24): Debug Mode is Off by default and always switches itself off after 2 hours (also after a restart). Last Commands Received is only recorded while Debug Mode is On.'
+- '1.0.0 (2026-10-22): First release. Requires My Leviton Bridge 2.3.0 or later.'

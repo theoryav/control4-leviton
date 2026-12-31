@@ -141,7 +141,7 @@ end
 -- motion dimmers). Appears as a dimmable light. All cloud traffic goes through
 -- the "My Leviton Bridge" agent.
 ---------------------------------------------------------------------------
-DRIVER_VERSION = '2026.12.31.1'
+DRIVER_VERSION = '2026.12.31.2'
 UPDATE_REPO = 'theoryav/control4-leviton'
 require('hub_reporter')
 require('theory_updater')

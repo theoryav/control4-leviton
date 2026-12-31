@@ -1,20 +1,21 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>My Leviton Bridge</title>
-<style>
-body{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222;max-width:900px;margin:16px}
-h1{font-size:20px;border-bottom:2px solid #c00;padding-bottom:4px}h2{font-size:16px;margin-top:22px;color:#333}
-table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ccc;padding:5px 7px;text-align:left;vertical-align:top}
-th{background:#f2f2f2}code{background:#f4f4f4;padding:1px 4px}.note{background:#fff7e0;border-left:4px solid #e0a000;padding:8px 10px}
-</style></head><body>
-<h1>My Leviton Bridge <small>(THEORY)</small></h1>
-<p>Connects Control4 to the <b>My Leviton</b> cloud account and serves Leviton device drivers in the project. Version 1.0 supports
-Leviton Load Center smart breakers on the <b>LWHEM</b> (Gen 1 Wi-Fi hub) and <b>LDATA</b> (Gen 2 Data Hub). Add one
-<b>Leviton Smart Breaker</b> driver per breaker you want in Control4. The bridge is built so other My Leviton device types can be added later.</p>
+<style>body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:880px;margin:16px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin-top:24px;padding-bottom:2px;border-bottom:1px solid #ccc}
+h3{font-size:15px;margin:16px 0 6px}p.meta{color:#666;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#f0f0f0}tr.grp td{background:#f7f7f7;font-weight:bold}td.n{white-space:nowrap}
+code{font-family:Consolas,monospace;font-size:14px}ul{padding-left:20px}nav{font-size:14px;color:#555;margin:8px 0 4px}
+nav a{color:#2a5db0;text-decoration:none}.note{background:#f7f7f7;border-left:3px solid #999;padding:6px 10px}</style>
+</head><body>
+<!-- Made by tools/docgen.py from doc.yaml, driver.xml and driver.lua. Edit doc.yaml, not this file. -->
+<h1>My Leviton Bridge</h1>
+<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2026.12.31.2</p>
+<p>Connects Control4 to a <b>My Leviton</b> cloud account and serves the Leviton device drivers in the project: Load Center smart breakers on the <b>LWHEM</b> (Gen 1 Wi-Fi hub) and <b>LDATA</b> (Gen 2 Data Hub), Decora smart outlets, dimmers and fan controls. Add one device driver per device, by hand or with the Auto Setup actions.</p>
+<div class="note">Leviton does not publish a local API for these devices. This driver uses the same cloud API as the My Leviton app, so it needs internet access and may need an update if Leviton changes their service.</div>
+<nav><a href="#setup">Setup</a> &middot; <a href="#properties">Properties</a> &middot; <a href="#actions">Actions</a> &middot; <a href="#programming">Programming</a> &middot; <a href="#connections">Connections</a> &middot; <a href="#troubleshooting">Troubleshooting</a> &middot; <a href="#updates">Updates</a> &middot; <a href="#hub">Driver Hub</a> &middot; <a href="#technical">Technical reference</a> &middot; <a href="#history">Version history</a></nav>
 
-<div class="note">Leviton does not publish a local API for the load center hubs. This driver uses the same cloud API as the My Leviton app,
-so it needs internet access and may need an update if Leviton changes their service.</div>
-
-<h2>Setup</h2>
+<h2 id="setup">Setup</h2>
 <ol>
 <li>In Composer Pro choose <b>Driver &gt; Add or Update Driver or Agent</b> and select <code>my_leviton_bridge.c4z</code> (keep this exact file name). Do the same for <code>leviton_smart_breaker.c4z</code>.</li>
 <li>Go to the <b>Agents</b> view, click <b>Add</b> and choose <b>My Leviton Bridge</b>. It is an agent, so it is not placed in a room.</li>
@@ -25,41 +26,81 @@ so it needs internet access and may need an update if Leviton changes their serv
 </ol>
 <p>Breaker drivers link to the agent automatically through the <b>My Leviton Device Links</b> connection (autobind).</p>
 
-<h2>Properties</h2>
-<table><tr><th>Property</th><th>Description</th></tr>
-<tr><th colspan="2">My Leviton Account</th></tr>
-<tr><td>Email / Password</td><td>My Leviton login. Changing either logs in again.</td></tr>
-<tr><td>2FA Code</td><td>Only needed when Status asks for it.</td></tr>
-<tr><th colspan="2">Polling</th></tr>
-<tr><td>Poll Interval (seconds)</td><td>How often state and power are read (10-600, default 30). After any command the bridge also polls at 3, 8, 15 and 30 seconds.</td></tr>
-<tr><td>Refresh Live Power</td><td>Yes: asks each online hub to push fresh readings before every poll (same as opening the panel in the app). No: uses whatever the cloud already has.</td></tr>
-<tr><th colspan="2">Auto Setup</th></tr>
-<tr><td>Auto Setup Room</td><td>Room that Auto Setup Breakers / Auto Setup Outlets add new drivers to.</td></tr>
-<tr><td>Auto Setup Result</td><td>What the last Auto Setup did.</td></tr>
-<tr><th colspan="2">Status (read only)</th></tr>
-<tr><td>Status</td><td>Connection state and breaker count, or what is wrong.</td></tr>
-<tr><td>Dimmers Found / Fans Found</td><td>Decora dimmers and fan speed controls on the account.</td></tr>
-<tr><td>Energy Monitors (CTs)</td><td>LWHEM current clamps by usage type (Grid, Solar...). Each also sets a variable such as CT_GRID_W.</td></tr>
-<tr><td>Outlets Found</td><td>Decora Smart Wi-Fi outlets, plug-ins, GFCIs and on/off switches on the account.</td></tr>
-<tr><td>Hubs Found / Breakers Found</td><td>Every hub and smart breaker on the account, with state and whether it supports remote on.</td></tr>
-<tr><td>Last Poll</td><td>Time of the last successful poll.</td></tr>
-<tr><th colspan="2">Diagnostics</th></tr>
-<tr><td>Debug Mode</td><td>Prints HTTP traffic to Lua output; turns itself off after 10 minutes. Passwords are never printed.</td></tr>
-<tr><td>Last Commands Received</td><td>Last 10 messages from child drivers.</td></tr>
+<h2 id="properties">Properties</h2>
+<table><tr><th>Property</th><th>Values</th><th>Default</th><th>What it does</th></tr>
+<tr class="grp"><td colspan="4">My Leviton Account</td></tr>
+<tr><td class="n"><b>Email</b></td><td>Text</td><td></td><td>Email you sign in to the My Leviton app with. Changing it signs in again.</td></tr>
+<tr><td class="n"><b>Password</b></td><td>Text</td><td></td><td>Password for that account. Changing it signs in again. Never printed or reported.</td></tr>
+<tr><td class="n"><b>2FA Code</b></td><td>Text</td><td></td><td>Only needed when Status asks for it.</td></tr>
+<tr class="grp"><td colspan="4">Polling</td></tr>
+<tr><td class="n"><b>Poll Interval (seconds)</b></td><td>10 to 600</td><td>30</td><td>How often state and power are read (10-600, default 30). After any command the bridge also polls at 3, 8, 15 and 30 seconds.</td></tr>
+<tr><td class="n"><b>Refresh Live Power</b></td><td>Yes / No</td><td>Yes</td><td>Yes: asks each online hub to push fresh readings before every poll (same as opening the panel in the app). No: uses whatever the cloud already has.</td></tr>
+<tr class="grp"><td colspan="4">Auto Setup</td></tr>
+<tr><td class="n"><b>Auto Setup Room</b></td><td>Device</td><td></td><td>Room that Auto Setup Breakers / Auto Setup Outlets add new drivers to.</td></tr>
+<tr><td class="n"><b>Auto Setup Result</b></td><td>Read-only</td><td></td><td>What the last Auto Setup did.</td></tr>
+<tr class="grp"><td colspan="4">Status</td></tr>
+<tr><td class="n"><b>Status</b></td><td>Read-only</td><td></td><td>Connection state and breaker count, or what is wrong.</td></tr>
+<tr><td class="n"><b>Hubs Found</b></td><td>Read-only</td><td></td><td>Every hub (panel) on the account and whether it is online.</td></tr>
+<tr><td class="n"><b>Breakers Found</b></td><td>Read-only</td><td></td><td>Every smart breaker on the account, with its state and whether it supports remote on.</td></tr>
+<tr><td class="n"><b>Outlets Found</b></td><td>Read-only</td><td></td><td>Decora Smart Wi-Fi outlets, plug-ins, GFCIs and on/off switches on the account.</td></tr>
+<tr><td class="n"><b>Dimmers Found</b></td><td>Read-only</td><td></td><td>Decora smart dimmers on the account.</td></tr>
+<tr><td class="n"><b>Fans Found</b></td><td>Read-only</td><td></td><td>Decora fan speed controls on the account.</td></tr>
+<tr><td class="n"><b>Energy Monitors (CTs)</b></td><td>Read-only</td><td></td><td>LWHEM current clamps by usage type (Grid, Solar...). Each also sets a variable such as CT_GRID_W.</td></tr>
+<tr><td class="n"><b>Last Poll</b></td><td>Read-only</td><td></td><td>Time of the last successful poll.</td></tr>
+<tr class="grp"><td colspan="4">Diagnostics</td></tr>
+<tr><td class="n"><b>Debug Mode</b></td><td>Off / On</td><td>Off</td><td>On writes detailed lines to the Lua output window. Turns itself Off after 10 minutes.</td></tr>
+<tr><td class="n"><b>Last Commands Received</b></td><td>Read-only</td><td></td><td>Last 10 messages from child drivers.</td></tr>
+<tr class="grp"><td colspan="4">Updates</td></tr>
+<tr><td class="n"><b>Current Version</b></td><td>Read-only</td><td></td><td>Version installed now.</td></tr>
+<tr><td class="n"><b>Server Version</b></td><td>Read-only</td><td></td><td>Newest stable version on GitHub (after a check).</td></tr>
+<tr><td class="n"><b>Available Versions</b></td><td>(none)</td><td>(none)</td><td>Every newer version on GitHub, beta included. Pick one, then run <b>Install Selected Version</b>.</td></tr>
+<tr><td class="n"><b>Automatic Updates</b></td><td>Off / On</td><td>Off</td><td>On installs a stable release by itself once it has been stable for <b>Stable Days</b>, between 2 and 5 AM.</td></tr>
+<tr><td class="n"><b>Stable Days</b></td><td>0 to 90</td><td>7</td><td>Days a release must have been stable before <b>Automatic Updates</b> installs it.</td></tr>
+<tr><td class="n"><b>Update Status</b></td><td>Read-only</td><td></td><td>Result of the last update check or install.</td></tr>
 </table>
 
-<h2>Actions</h2>
-<table><tr><td>Auto Setup (add missing breaker drivers)</td><td>See Setup.</td></tr><tr><td>Log In Now</td><td>Discards the saved session and logs in again.</td></tr>
-<tr><td>Refresh Now</td><td>Polls immediately.</td></tr>
-<tr><td>Print Breakers (Lua output)</td><td>Lists every breaker with its id, raw state and model, plus which child driver uses it.</td></tr>
-<tr><td>Log Out</td><td>Forgets the session.</td></tr></table>
+<h2 id="actions">Actions</h2>
+<p>Buttons on the driver's Actions tab in Composer.</p>
+<table><tr><th>Action</th><th>What it does</th></tr>
+<tr><td class="n"><b>Auto Setup Breakers (add missing breaker drivers)</b></td><td>Adds a breaker driver to <b>Auto Setup Room</b> for every breaker on the account that has no driver yet, named after it in the Leviton app, and links it. Pick the room first. <b>Auto Setup Result</b> shows what it did.</td></tr>
+<tr><td class="n"><b>Auto Setup Outlets (add missing outlet drivers)</b></td><td>Adds a outlet driver to <b>Auto Setup Room</b> for every outlet on the account that has no driver yet, named after it in the Leviton app, and links it. Pick the room first. <b>Auto Setup Result</b> shows what it did.</td></tr>
+<tr><td class="n"><b>Auto Setup Dimmers (add missing dimmer drivers)</b></td><td>Adds a dimmer driver to <b>Auto Setup Room</b> for every dimmer on the account that has no driver yet, named after it in the Leviton app, and links it. Pick the room first. <b>Auto Setup Result</b> shows what it did.</td></tr>
+<tr><td class="n"><b>Auto Setup Fans (add missing fan drivers)</b></td><td>Adds a fan driver to <b>Auto Setup Room</b> for every fan on the account that has no driver yet, named after it in the Leviton app, and links it. Pick the room first. <b>Auto Setup Result</b> shows what it did.</td></tr>
+<tr><td class="n"><b>Log In Now</b></td><td>Discards the saved session and signs in again.</td></tr>
+<tr><td class="n"><b>Refresh Now</b></td><td>Polls now.</td></tr>
+<tr><td class="n"><b>Print Devices (Lua output)</b></td><td>Lists every device with its id, raw state and model, and which driver uses it.</td></tr>
+<tr><td class="n"><b>Log Out</b></td><td>Forgets the session.</td></tr>
+<tr><td class="n"><b>Check for Updates</b></td><td>Checks GitHub now and fills <b>Server Version</b> and <b>Available Versions</b>.</td></tr>
+<tr><td class="n"><b>Install Selected Version</b></td><td>Installs the version picked in <b>Available Versions</b>.</td></tr>
+<tr><td class="n"><b>Update to Latest Stable</b></td><td>Installs the newest stable version.</td></tr>
+</table>
 
-<h2>Programming</h2>
-<table><tr><th>Events</th><td>Cloud Connected, Cloud Disconnected, Any Breaker Tripped</td></tr>
-<tr><th>Variables</th><td>ONLINE (bool), TOTAL_POWER (W, sum of all breakers), BREAKER_COUNT, LAST_TRIPPED (name of the last breaker that tripped)</td></tr>
-<tr><th>Commands</th><td>Refresh</td></tr></table>
+<h2 id="programming">Programming</h2>
+<h3>Commands</h3>
+<table><tr><th>Command</th><th>Parameters</th><th>What it does</th></tr>
+<tr><td class="n"><b>Refresh</b></td><td>&mdash;</td><td>Polls now.</td></tr>
+</table>
+<h3>Events</h3>
+<table><tr><th>Event</th><th>When it fires</th></tr>
+<tr><td class="n"><b>Cloud Connected</b></td><td>The bridge signs in and reaches the Leviton cloud.</td></tr>
+<tr><td class="n"><b>Cloud Disconnected</b></td><td>The bridge loses the Leviton cloud.</td></tr>
+<tr><td class="n"><b>Any Breaker Tripped</b></td><td>Any breaker trips. LAST_TRIPPED holds its name.</td></tr>
+</table>
+<h3>Variables</h3>
+<table><tr><th>Variable</th><th>What it holds</th></tr>
+<tr><td class="n"><b>ONLINE</b></td><td>True while the bridge is connected to the Leviton cloud.</td></tr>
+<tr><td class="n"><b>TOTAL_POWER</b></td><td>Power of all breakers together, in watts.</td></tr>
+<tr><td class="n"><b>BREAKER_COUNT</b></td><td>Number of smart breakers found.</td></tr>
+<tr><td class="n"><b>LAST_TRIPPED</b></td><td>Name of the last breaker that tripped.</td></tr>
+<tr><td class="n"><b>CT_&lt;usage&gt;_W</b></td><td>One per energy monitor clamp, made when the panel reports it, for example CT_GRID_W or CT_SOLAR_W: power in watts.</td></tr>
+</table>
 
-<h2>Troubleshooting</h2>
+<h2 id="connections">Connections</h2>
+<table><tr><th>ID</th><th>Connection</th><th>Type</th><th>What it is for</th></tr>
+<tr><td class="n">1</td><td><b>My Leviton Device Links</b></td><td>Control (MY_LEVITON_DEVICES)</td><td>Link to the Leviton device drivers. They bind themselves.</td></tr>
+</table>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
 <li><b>Login failed</b>: check the credentials in the My Leviton app. After a failed login the bridge waits 10 minutes before trying again, so the account doesn't get locked. Use <i>Log In Now</i> to retry right away.</li>
 <li><b>Connected - no smart breakers found</b>: make sure the breakers show in the My Leviton app under the same account (shared residences are supported).</li>
@@ -67,7 +108,13 @@ so it needs internet access and may need an update if Leviton changes their serv
 <li>Turn on Debug Mode and send the Lua output when reporting a problem.</li>
 </ul>
 
-<h2>Technical reference</h2>
+<h2 id="updates">Updates</h2>
+<p>The driver checks <a href="https://github.com/theoryav/control4-leviton">github.com/theoryav/control4-leviton</a> for new releases. Versions are dates, YYYY.MM.DD.N (N counts the builds made that day). Run <b>Check for Updates</b> to see what is there: <b>Server Version</b> shows the newest stable release and <b>Available Versions</b> lists every newer one, beta included. Pick one and run <b>Install Selected Version</b>, or run <b>Update to Latest Stable</b>. <b>Automatic Updates</b> (Off by default) installs stable releases once they have been stable for <b>Stable Days</b> days, between 2 and 5 AM. A release marked critical installs in the next 2 to 5 AM window. Every download is checked against its SHA-256 before it is installed.</p>
+
+<h2 id="hub">Driver Hub</h2>
+<p>When the Driver Hub agent is installed, this driver sends it its log, state and read-only reports, so an assistant can read them while the hub's server is on. Nothing is sent while the hub's server is off. Passwords, tokens and signed addresses are never sent, and device ids are shortened. Reports it offers the hub: Status Report, Devices Report.</p>
+
+<h2 id="technical">Technical reference</h2>
 <p>Cloud: <code>https://my.leviton.com/api</code>. Login <code>POST /Person/login</code>; discovery through
 <code>/Person/{user}/residentialPermissions</code> and <code>/ResidentialAccounts/{id}/residences</code>; LWHEM panels
 <code>/Residences/{id}/iotWhems</code> and <code>/IotWhems/{panel}/residentialBreakers</code>; LDATA panels
@@ -78,25 +125,19 @@ to any breaker driver not yet registered; breaker drivers also look it up with <
 Communication uses <code>C4:SendToDevice</code>. Messages: LEV_REGISTER, LEV_UNREGISTER, LEV_GET_LIST, LEV_CONTROL, LEV_REFRESH (child to bridge);
 LEV_HELLO, LEV_LIST, LEV_UPDATE, LEV_MISSING, LEV_RESULT, LEV_BRIDGE_STATUS (bridge to child).</p>
 
-<h2>Updates</h2>
-<p>This driver checks <a href="https://github.com/theoryav/control4-leviton">github.com/theoryav/control4-leviton</a> for new versions.
-<b>Current Version</b> is the installed version and <b>Server Version</b> the newest stable release. <b>Available Versions</b> lists every newer
-release with its status (beta, stable...); pick one and run <b>Install Selected Version</b>, or run <b>Update to Latest Stable</b>.
-<b>Automatic Updates</b> is Off by default; when On, stable releases install between 2 and 5 AM once they have been stable for <b>Stable Days</b>,
-and critical releases install straight away. Every download is checked against its SHA-256 before it is installed. <b>Update Status</b> shows the last result.</p>
-<h2>Driver Hub</h2>
-<p>If the THEORY Driver Hub agent is installed, this driver registers with it, sends its log lines while the hub is listening, and offers
-read-only reports to an AI assistant through the hub. Account details are never sent. Without the hub nothing is sent.</p>
-<h2>Version history</h2>
-<table><tr><td>2026.12.31.1</td><td>2026-12-31</td><td>Own Composer icons (16 and 32 px). Decora model names corrected: D215R is the in-wall outlet, D215O the outdoor plug-in.</td></tr>
-<tr><td>2026.12.30.1</td><td>2026-12-30</td><td>First release on GitHub with date-based versions. GitHub updates (Updates properties and actions), Driver Hub reports (Status Report, Devices Report). Driver file and proxy renamed to my_leviton_bridge: add it as a new agent, then delete any older My Leviton Bridge. Debug Mode switches itself off after 10 minutes.</td></tr>
-<tr><td>2.4.0</td><td>2026-12-30</td><td>Driver file and proxy renamed to my_leviton_bridge (no "theory_" prefix). This is a new driver to Composer: add it, then delete the old theory_my_leviton_bridge agent.</td></tr>
-<tr><td>2.3.2</td><td>2026-12-30</td><td>Debug Mode now switches itself off after 10 minutes instead of 2 hours.</td></tr>
-<tr><td>2.3.1</td><td>2026-10-24</td><td>Debug Mode is Off by default and always switches itself off after 2 hours (also after a restart). Last Commands Received is only recorded while Debug Mode is On.</td></tr>
-<tr><td>2.3.0</td><td>2026-10-22</td><td>Decora dimmers and fan controls (Leviton Smart Dimmer / Fan drivers, Auto Setup Dimmers / Fans), GFCI status, panel CT clamp variables.</td></tr>
-<tr><td>2.2.0</td><td>2026-10-22</td><td>Decora Smart Wi-Fi outlets/switches (Outlets Found, Auto Setup Outlets, Leviton Smart Outlet driver). Voltage/current fixes (2.1.0).</td></tr>
-<tr><td>2.0.0</td><td>2026-10-22</td><td>Rebuilt from scratch under a new file name (theory_my_leviton_bridge.c4z); breaker driver no longer bundled. Remove any older My Leviton Bridge first.</td></tr>
-<tr><td>1.2.0</td><td>2026-10-22</td><td>Agent layout reworked (no combo); bundled breaker driver; Auto Setup; autobind link to breaker drivers.</td></tr>
-<tr><td>1.1.0</td><td>2026-10-22</td><td>Now installs as an agent (Agents view). Announces itself to breaker drivers. Delete and re-add from 1.0.0.</td></tr>
-<tr><td>1.0.0</td><td>2026-10-21</td><td>First release: LWHEM and LDATA hubs, 2FA, live power refresh, smart breaker children.</td></tr></table>
+<h2 id="history">Version history</h2>
+<table><tr><th>Version</th><th>Changes</th></tr>
+<tr><td class="n">2026.12.31.2</td><td>Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.</td></tr>
+<tr><td class="n">2026.12.31.1</td><td>Own Composer icons (16 and 32 px). Decora model names corrected: D215R is the in-wall outlet, D215O the outdoor plug-in.</td></tr>
+<tr><td class="n">2026.12.30.1</td><td>First release on GitHub with date-based versions. GitHub updates (Updates properties and actions), Driver Hub reports (Status Report, Devices Report). Driver file and proxy renamed to my_leviton_bridge: add it as a new agent, then delete any older My Leviton Bridge. Debug Mode switches itself off after 10 minutes.</td></tr>
+<tr><td class="n">2.4.0 (2026-12-30)</td><td>Driver file and proxy renamed to my_leviton_bridge (no "theory_" prefix). This is a new driver to Composer: add it, then delete the old theory_my_leviton_bridge agent.</td></tr>
+<tr><td class="n">2.3.2 (2026-12-30)</td><td>Debug Mode now switches itself off after 10 minutes instead of 2 hours.</td></tr>
+<tr><td class="n">2.3.1 (2026-10-24)</td><td>Debug Mode is Off by default and always switches itself off after 2 hours (also after a restart). Last Commands Received is only recorded while Debug Mode is On.</td></tr>
+<tr><td class="n">2.3.0 (2026-10-22)</td><td>Decora dimmers and fan controls (Leviton Smart Dimmer / Fan drivers, Auto Setup Dimmers / Fans), GFCI status, panel CT clamp variables.</td></tr>
+<tr><td class="n">2.2.0 (2026-10-22)</td><td>Decora Smart Wi-Fi outlets/switches (Outlets Found, Auto Setup Outlets, Leviton Smart Outlet driver). Voltage/current fixes (2.1.0).</td></tr>
+<tr><td class="n">2.0.0 (2026-10-22)</td><td>Rebuilt from scratch under a new file name (theory_my_leviton_bridge.c4z); breaker driver no longer bundled. Remove any older My Leviton Bridge first.</td></tr>
+<tr><td class="n">1.2.0 (2026-10-22)</td><td>Agent layout reworked (no combo); bundled breaker driver; Auto Setup; autobind link to breaker drivers.</td></tr>
+<tr><td class="n">1.1.0 (2026-10-22)</td><td>Now installs as an agent (Agents view). Announces itself to breaker drivers. Delete and re-add from 1.0.0.</td></tr>
+<tr><td class="n">1.0.0 (2026-10-21)</td><td>First release: LWHEM and LDATA hubs, 2FA, live power refresh, smart breaker children.</td></tr>
+</table>
 </body></html>
