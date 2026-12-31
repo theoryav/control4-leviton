@@ -44,7 +44,7 @@ Confirmed working on real hardware. Versions are the driver versions it was test
 | LB115-0ST | 15 A 1-pole smart breaker (Gen 2) | Leviton Smart Breaker | 2026.12.30.1 | Status, power, current, voltage, energy, power level, Gen 2 detected automatically | Remote trip and remote on not yet tested |
 | D215R | Decora Smart Wi-Fi tamper-resistant in-wall outlet (2nd gen) | Leviton Smart Outlet | 2026.12.30.1 | Status (on/off state, online) | On/off commands from Control4 were used with an earlier build; not yet re-checked on 2026.12.30.1 |
 
-Control4 controller tested: CORE 3 running OS 4.2.1
+Control4 controller tested: CORE 3 running OS 4.3.0
 
 ## Supported models
 
@@ -77,7 +77,7 @@ These follow the same API as the tested devices, but nobody has confirmed them y
 
 ## Requirements
 
-- Control4 OS 4 (tested on 4.2.1)
+- Control4 OS 4 (tested on 4.3.0)
 - A My Leviton account with the hub, breakers and Decora devices already set up in the My Leviton app
 - Internet access from the controller
 
