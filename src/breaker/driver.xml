@@ -5,12 +5,14 @@
   <name>Leviton Smart Breaker</name>
   <model>Leviton Smart Breaker</model>
   <created>10/21/2026 12:00</created>
-  <modified>12/30/2026 04:00 PM</modified>
-  <version>2026123001</version>
+  <modified>12/31/2026 03:00 AM</modified>
+  <version>2026123101</version>
   <control>lua_gen</control>
   <controlmethod>IP</controlmethod>
   <driver>DriverWorks</driver>
   <composer_categories><category>Lighting</category></composer_categories>
+  <small image_source="c4z">icons/device_sm.png</small>
+  <large image_source="c4z">icons/device_lg.png</large>
   <proxies qty="1">
     <proxy proxybindingid="5001" name="Leviton Smart Breaker">light_v2</proxy>
   </proxies>

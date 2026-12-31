@@ -144,7 +144,7 @@ end
 -- endpoints, bandwidth refresh, leg voltages) are adapted from ldata-ha,
 -- MIT License, Copyright (c) 2026 ldata-ha contributors. See THIRD_PARTY_NOTICES.md.
 ---------------------------------------------------------------------------
-DRIVER_VERSION = '2026.12.30.1'
+DRIVER_VERSION = '2026.12.31.1'
 UPDATE_REPO = 'theoryav/control4-leviton'
 require('hub_reporter')
 require('theory_updater')
@@ -464,7 +464,7 @@ end
 ---------------------------------------------------------------------------
 -- model -> { category, description }
 DECORA_MODELS = {
-  D215O = { 'OUTLET', 'Outlet' }, D215P = { 'OUTLET', 'Plug-in Outlet' }, D215R = { 'OUTLET', 'Outdoor Plug-in' },
+  D215O = { 'OUTLET', 'Outdoor Plug-in' }, D215P = { 'OUTLET', 'Plug-in Outlet' }, D215R = { 'OUTLET', 'Outlet' },
   DW15A = { 'OUTLET', 'Plug-in Outlet' }, DW15P = { 'OUTLET', 'Plug-in Outlet' }, DW15R = { 'OUTLET', 'Outlet' },
   D2GF1 = { 'OUTLET', 'GFCI Outlet' }, D2GF2 = { 'OUTLET', 'GFCI Outlet' },
   D215S = { 'OUTLET', 'Switch' }, DW15S = { 'OUTLET', 'Switch' }, DN15S = { 'OUTLET', 'Switch' }, D2SCS = { 'OUTLET', 'Switch' },

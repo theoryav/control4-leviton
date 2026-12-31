@@ -11,11 +11,11 @@ switches, dimmers and fan speed controls. They connect through the My Leviton cl
 
 | Driver | File | Type | Version | What it does |
 |---|---|---|---|---|
-| My Leviton Bridge | `my_leviton_bridge.c4z` | Agent | 2026.12.30.1 | Signs in to My Leviton (two-factor supported), finds hubs, breakers and Decora devices, polls them and sends commands for every device driver |
-| Leviton Smart Breaker | `leviton_smart_breaker.c4z` | Light (`light_v2`, switch style) | 2026.12.30.1 | One per smart breaker. Off trips the breaker remotely, On turns it back on (Gen 2). Power, current, voltage and energy |
-| Leviton Smart Outlet | `leviton_smart_outlet.c4z` | Light (`light_v2`, switch style) | 2026.12.30.1 | One per Decora Wi-Fi outlet, plug-in, GFCI or on/off switch. GFCI status, silence buzzer, identify |
-| Leviton Smart Dimmer | `leviton_smart_dimmer.c4z` | Light (`light_v2`, dimmer) | 2026.12.30.1 | One per Decora Wi-Fi dimmer, including the motion-sensing dimmer (occupancy) |
-| Leviton Smart Fan | `leviton_smart_fan.c4z` | Fan (`fan`) | 2026.12.30.1 | One per Decora fan speed control, 4 speeds |
+| My Leviton Bridge | `my_leviton_bridge.c4z` | Agent | 2026.12.31.1 | Signs in to My Leviton (two-factor supported), finds hubs, breakers and Decora devices, polls them and sends commands for every device driver |
+| Leviton Smart Breaker | `leviton_smart_breaker.c4z` | Light (`light_v2`, switch style) | 2026.12.31.1 | One per smart breaker. Off trips the breaker remotely, On turns it back on (Gen 2). Power, current, voltage and energy |
+| Leviton Smart Outlet | `leviton_smart_outlet.c4z` | Light (`light_v2`, switch style) | 2026.12.31.1 | One per Decora Wi-Fi outlet, plug-in, GFCI or on/off switch. GFCI status, silence buzzer, identify |
+| Leviton Smart Dimmer | `leviton_smart_dimmer.c4z` | Light (`light_v2`, dimmer) | 2026.12.31.1 | One per Decora Wi-Fi dimmer, including the motion-sensing dimmer (occupancy) |
+| Leviton Smart Fan | `leviton_smart_fan.c4z` | Fan (`fan`) | 2026.12.31.1 | One per Decora fan speed control, 4 speeds |
 
 Versions are dates: `YYYY.MM.DD.N` is the build date and the build number that day.
 Composer shows the same build as the integer `YYYYMMDDNN` (for example 2026123001).
@@ -36,7 +36,11 @@ Composer shows the same build as the integer `YYYYMMDDNN` (for example 202612300
 
 ## Graphics
 
-These drivers use Control4's built-in icons, so there are no custom icons to show yet. Once custom icons are added, run `python3 tools/icon_sheet.py` to build `docs/icons.png` and show it here.
+Composer icons for every driver (16 and 32 px), from the newest release:
+
+![Driver icons](docs/icons.png)
+
+In Navigator, the breaker, outlet and dimmer drivers use Control4's standard light icons and the fan driver uses the standard fan icons, so they follow the on/off and speed state. The bridge is an agent and has no Navigator tile. Rebuild the picture after icon changes with `python3 tools/icon_sheet.py`.
 
 ## Tested equipment
 
@@ -44,9 +48,9 @@ Confirmed working on real hardware. Versions are the driver versions it was test
 
 | Model | Type | Driver | Driver version | Verified | Notes |
 |---|---|---|---|---|---|
-| LWHEM | Smart panel Wi-Fi hub (Gen 1) | My Leviton Bridge | 2026.12.30.1 | Sign-in, discovery of breakers and Decora devices, polling, hub leg voltages, grid current clamp power | |
-| LB115-0ST | 15 A 1-pole smart breaker (Gen 2) | Leviton Smart Breaker | 2026.12.30.1 | Status, power, current, voltage, energy, power level, Gen 2 detected automatically | Remote trip and remote on not yet tested |
-| D215R | Decora Smart Wi-Fi tamper-resistant in-wall outlet (2nd gen) | Leviton Smart Outlet | 2026.12.30.1 | Status (on/off state, online) | On/off commands from Control4 were used with an earlier build; not yet re-checked on 2026.12.30.1 |
+| LWHEM | Smart panel Wi-Fi hub (Gen 1) | My Leviton Bridge | 2026.12.31.1 | Sign-in, discovery of breakers and Decora devices, polling, hub leg voltages, grid current clamp power | |
+| LB115-0ST | 15 A 1-pole smart breaker (Gen 2) | Leviton Smart Breaker | 2026.12.31.1 | Status, power, current, voltage, energy, power level, Gen 2 detected automatically | Remote trip and remote on not yet tested |
+| D215R | Decora Smart Wi-Fi tamper-resistant in-wall outlet (2nd gen) | Leviton Smart Outlet | 2026.12.31.1 | Status (on/off state, online) | On/off commands from Control4 were used with an earlier build; not yet re-checked on 2026.12.30.1 |
 
 Control4 controller tested: CORE 3 running OS 4.3.0
 

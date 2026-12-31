@@ -2,6 +2,41 @@
   "family": "leviton",
   "releases": [
     {
+      "version": "2026.12.31.1",
+      "status": "beta",
+      "critical": false,
+      "published": "2026-12-31",
+      "stable_since": null,
+      "notes": "Own Composer icons for all five drivers. Bridge: Decora model names corrected (D215R is the in-wall outlet, D215O the outdoor plug-in). No other changes.",
+      "files": {
+        "leviton_smart_breaker.c4z": {
+          "version": "2026.12.31.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.1/leviton_smart_breaker.c4z",
+          "sha256": "fa613ac8454bfaee6b04a5de96239bb9f18c98bc43a6babe55cc708462539fb0"
+        },
+        "leviton_smart_dimmer.c4z": {
+          "version": "2026.12.31.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.1/leviton_smart_dimmer.c4z",
+          "sha256": "3aeca8849ce6a6afd5ad4e9fe5de2daa91efd7d2651e0273b755724101bb3915"
+        },
+        "leviton_smart_fan.c4z": {
+          "version": "2026.12.31.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.1/leviton_smart_fan.c4z",
+          "sha256": "5165f29fa5efe780bb688dd5255c94dceae7d65db623b0bac167d3a9f5bc9586"
+        },
+        "leviton_smart_outlet.c4z": {
+          "version": "2026.12.31.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.1/leviton_smart_outlet.c4z",
+          "sha256": "9c41aa0ab9406fd71bca05cca1cac29fd6d139a3aa8a5560801f1f79f4033190"
+        },
+        "my_leviton_bridge.c4z": {
+          "version": "2026.12.31.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2026.12.31.1/my_leviton_bridge.c4z",
+          "sha256": "d485d8e028336fb4c7392ce4b52aad0cbd48b50382d1cd664b285fad621e3019"
+        }
+      }
+    },
+    {
       "version": "2026.12.30.1",
       "status": "beta",
       "critical": false,
