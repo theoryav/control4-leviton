@@ -128,6 +128,7 @@ troubleshooting: |
   <li><b>LEDs don't change color</b>: set the keypad button's LED behaviour to Follow Connection. Flashing still works on keypads that ignore colors.</li>
   </ul>
 history:
+- '2027.01.01.1: Allow Remote On is hidden while the breaker counts as Gen 1, and LED Mode shows only the colours it uses (On colour for On/Off, the three power colours for Power Levels); they come back at once when they matter. Updater 1.3.0: Stable Days is hidden while Automatic Updates is Off.'
 - '2026.12.31.2: Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.'
 - '2026.12.31.1: Own Composer icons (16 and 32 px).'
 - '2026.12.30.1: First release on GitHub with date-based versions. GitHub updates (Updates properties and actions), Driver Hub Device Report. Finds the bridge as my_leviton_bridge (and the older name). Debug Mode switches itself off after 10 minutes.'
@@ -142,3 +143,9 @@ history:
 - '1.2.0 (2026-10-22): Autobind link to the agent; accepts assignment from Auto Setup.'
 - '1.1.0 (2026-10-22): Finds the bridge agent automatically; Bridge property is now read only.'
 - '1.0.0 (2026-10-21): First release: on/off switch, Gen 1/Gen 2 setting, keypad LEDs with tripped flash, power events.'
+shown_when:
+  Allow Remote On: the breaker counts as Gen 2 (<b>Breaker Generation</b> Gen 2, or Auto and the Leviton cloud reports remote on)
+  LED On Color: <b>LED Mode</b> is On/Off
+  LED Low Power Color: <b>LED Mode</b> is Power Levels
+  LED Medium Power Color: <b>LED Mode</b> is Power Levels
+  LED High Power Color: <b>LED Mode</b> is Power Levels

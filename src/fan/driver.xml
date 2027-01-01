@@ -5,8 +5,8 @@
   <name>Leviton Smart Fan</name>
   <model>Leviton Smart Fan</model>
   <created>10/22/2026 12:00</created>
-  <modified>12/31/2026 05:00 PM</modified>
-  <version>2026123102</version>
+  <modified>01/01/2027 12:00</modified>
+  <version>2027010101</version>
   <control>lua_gen</control>
   <controlmethod>IP</controlmethod>
   <driver>DriverWorks</driver>

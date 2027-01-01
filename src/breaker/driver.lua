@@ -141,7 +141,7 @@ end
 --   Off = remote trip, On = remote on (Gen 2 breakers only).
 -- All cloud traffic goes through the "My Leviton Bridge" driver.
 ---------------------------------------------------------------------------
-DRIVER_VERSION = '2026.12.31.2'
+DRIVER_VERSION = '2027.01.01.1'
 UPDATE_REPO = 'theoryav/control4-leviton'
 require('hub_reporter')
 require('theory_updater')
@@ -289,6 +289,19 @@ function ColorProp(prop, def)
   return def
 end
 
+-- Hide settings the current choices leave unused (shown again as soon as they
+-- matter). Runs at start-up, because Composer shows every property again after
+-- an update or a restart, and whenever the generation or LED Mode changes.
+function ShowHide()
+  local function show(name, on) pcall(C4.SetPropertyAttribs, C4, name, on and 0 or 1) end
+  show('Allow Remote On', Generation() == 2)
+  local levels = UsePowerLevels()
+  show('LED On Color', not levels)
+  show('LED Low Power Color', levels)
+  show('LED Medium Power Color', levels)
+  show('LED High Power Color', levels)
+end
+
 function UsePowerLevels() return (Properties['LED Mode'] or ''):find('^Power') ~= nil end
 
 function LedMode()
@@ -409,6 +422,7 @@ function OnUpdate(d)
     d.PANEL, d.POSITION, d.RATING, d.POLES, d.MODEL, d.SERIAL))
   setProp('Cloud Reports Remote On', d.CAN_REMOTE_ON == '1' and 'Yes (Gen 2)' or 'No (Gen 1)')
   setProp('Effective Generation', Generation() == 2 and 'Gen 2 - off and on' or 'Gen 1 - remote off only')
+  pcall(ShowHide)
   setProp('Last Update', os.date('%Y-%m-%d %H:%M:%S'))
   if d.LABEL and d.LABEL ~= '' and Properties['Breaker'] ~= d.LABEL then setProp('Breaker', d.LABEL) end
   setProp('Status', d.PANEL_ONLINE == '1' and 'OK' or 'Hub offline - showing last known state')
@@ -630,9 +644,11 @@ function OnPropertyChanged(name)
     end
   elseif name == 'Breaker Generation' then
     setProp('Effective Generation', Generation() == 2 and 'Gen 2 - off and on' or 'Gen 1 - remote off only')
+    pcall(ShowHide)
   elseif name == 'LED On Color' or name == 'LED Off Color' or name == 'LED Tripped Color'
       or name == 'Flash LED When Tripped' or name == 'LED Mode'
       or name == 'LED Low Power Color' or name == 'LED Medium Power Color' or name == 'LED High Power Color' then
+    if name == 'LED Mode' then pcall(ShowHide) end
     UpdateLEDs(true)
   elseif name == 'Low Max Level (W)' or name == 'Medium Max Level (W)' then
     local lo, me = tonumber(Properties['Low Max Level (W)']) or 0, tonumber(Properties['Medium Max Level (W)']) or 0
@@ -676,6 +692,7 @@ function OnDriverLateInit()
   setProp('Breaker ID', B.breakerId)
   setProp('Status', 'Connecting to bridge...')
   setProp('Effective Generation', Generation() == 2 and 'Gen 2 - off and on' or 'Gen 1 - remote off only')
+  pcall(ShowHide)
   C4:SetTimer(5000, function() Register() end)
   -- Re-register periodically so a reloaded bridge picks us back up
   B.regTimer = C4:SetTimer(5 * 60 * 1000, function() Register() end, true)

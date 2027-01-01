@@ -7,9 +7,9 @@
   <manufacturer>THEORY</manufacturer>
   <driver>DriverWorks</driver>
   <control>lua_gen</control>
-  <version>2026123102</version>
+  <version>2027010101</version>
   <created>10/22/2026 12:00 PM</created>
-  <modified>12/31/2026 05:00 PM</modified>
+  <modified>01/01/2027 12:00</modified>
   <small image_source="c4z">icons/device_sm.png</small>
   <large image_source="c4z">icons/device_lg.png</large>
   <proxies qty="1">

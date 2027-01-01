@@ -29,7 +29,7 @@ end
 local function newController(dir, file, deviceId)
   local env = setmetatable({}, { __index = _G })
   env._G = env
-  local sim = { props = {}, sent = {}, timers = {}, printed = {}, urls = 0, devicesByFile = {}, proxiesByName = {} }
+  local sim = { hidden = {}, props = {}, sent = {}, timers = {}, printed = {}, urls = 0, devicesByFile = {}, proxiesByName = {} }
   local xml = readFile(dir .. '/driver.xml')
   env.Properties = xmlDefaults(xml)
   env.PersistData = {}
@@ -62,6 +62,7 @@ local function newController(dir, file, deviceId)
     GetBoundProviderDevice = function() return 0 end,
     url = function() return setmetatable({}, urlObj) end,
     GetTime = function() return os.time() * 1000 end,
+    SetPropertyAttribs = function(_, n, a) sim.hidden[n] = (a == 1) or nil end,
   }
   setmetatable(C4, { __index = function() return function() end end })
   env.C4 = C4
@@ -176,6 +177,23 @@ for n, d in ipairs(DRIVERS) do
     ok, e = pcall(env.ExecuteCommand, 'LUA_ACTION', { ACTION = 'Turn On' })
     check(ok, name .. ' Turn On action runs: ' .. tostring(e))
   end
+end
+
+-- Settings the current choices leave unused are hidden (and come back)
+do
+  local sim = newController(ROOT .. '/breaker', 'leviton_smart_breaker.c4z', 150)
+  local env = sim.env
+  env.OnDriverInit(); env.OnDriverLateInit()
+  check(sim.hidden['Allow Remote On'], 'hide: Allow Remote On hidden for Gen 1 (Auto, no cloud data yet)')
+  check(sim.hidden['LED Low Power Color'] and sim.hidden['LED High Power Color'] and not sim.hidden['LED On Color'],
+    'hide: power level colours hidden while LED Mode is On/Off')
+  env.Properties['LED Mode'] = 'Power Levels'; env.OnPropertyChanged('LED Mode')
+  check(not sim.hidden['LED Medium Power Color'] and sim.hidden['LED On Color'], 'hide: Power Levels shows level colours, hides On colour')
+  env.Properties['Breaker Generation'] = 'Gen 2 (remote off and on)'; env.OnPropertyChanged('Breaker Generation')
+  check(not sim.hidden['Allow Remote On'], 'hide: Allow Remote On shown for Gen 2')
+  check(sim.hidden['Stable Days'], 'hide: Stable Days hidden while Automatic Updates is Off')
+  env.Properties['Automatic Updates'] = 'On'; env.OnPropertyChanged('Automatic Updates')
+  check(not sim.hidden['Stable Days'], 'hide: Stable Days shown with Automatic Updates On')
 end
 
 print(string.format('%d checks, %d failed', checks, failures))

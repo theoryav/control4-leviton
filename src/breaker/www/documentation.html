@@ -10,7 +10,7 @@ nav a{color:#2a5db0;text-decoration:none}.note{background:#f7f7f7;border-left:3p
 </head><body>
 <!-- Made by tools/docgen.py from doc.yaml, driver.xml and driver.lua. Edit doc.yaml, not this file. -->
 <h1>Leviton Smart Breaker</h1>
-<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2026.12.31.2</p>
+<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2027.01.01.1</p>
 <p>One driver per Leviton smart breaker. It shows up as an on/off <b>light switch</b>, so it works on touchscreens, the app, keypads and in programming.
 <b>Off</b> remotely trips the breaker. <b>On</b> remotely turns it back on (Gen 2 only). Requires the <b>My Leviton Bridge</b> driver.</p>
 
@@ -67,14 +67,14 @@ A tripped breaker reads 0 W, so it also drops to Low.</p>
 <tr><td class="n"><b>Breaker Generation</b></td><td>Auto (from Leviton cloud) / Gen 1 (remote off only) / Gen 2 (remote off and on)</td><td>Auto (from Leviton cloud)</td><td>Which remote commands the breaker accepts. See <b>Breaker Generation</b>.</td></tr>
 <tr><td class="n"><b>Effective Generation</b></td><td>Read-only</td><td></td><td>The generation the driver is using.</td></tr>
 <tr><td class="n"><b>Allow Remote Off</b></td><td>Yes / No</td><td>Yes</td><td>No blocks turning the breaker off from every source (Navigators, keypads, programming).</td></tr>
-<tr><td class="n"><b>Allow Remote On</b></td><td>Yes / No</td><td>Yes</td><td>No blocks turning the breaker on from every source.</td></tr>
+<tr><td class="n"><b>Allow Remote On</b></td><td>Yes / No</td><td>Yes</td><td>No blocks turning the breaker on from every source. <i>Shown only when the breaker counts as Gen 2 (<b>Breaker Generation</b> Gen 2, or Auto and the Leviton cloud reports remote on).</i></td></tr>
 <tr class="grp"><td colspan="4">Keypad LEDs</td></tr>
 <tr><td class="n"><b>LED Mode</b></td><td>On/Off / Power Levels</td><td>On/Off</td><td>How keypad LEDs show an on breaker: one On color, or a color per power level. See <b>Keypad LEDs</b>.</td></tr>
-<tr><td class="n"><b>LED On Color</b></td><td>Color</td><td>0,0,255</td><td>LED color for an on breaker (On/Off mode).</td></tr>
+<tr><td class="n"><b>LED On Color</b></td><td>Color</td><td>0,0,255</td><td>LED color for an on breaker (On/Off mode). <i>Shown only when <b>LED Mode</b> is On/Off.</i></td></tr>
 <tr><td class="n"><b>LED Off Color</b></td><td>Color</td><td>0,0,0</td><td>LED color for a breaker turned off remotely.</td></tr>
-<tr><td class="n"><b>LED Low Power Color</b></td><td>Color</td><td>0,255,0</td><td>LED color at Low power (Power Levels mode).</td></tr>
-<tr><td class="n"><b>LED Medium Power Color</b></td><td>Color</td><td>255,165,0</td><td>LED color at Medium power (Power Levels mode).</td></tr>
-<tr><td class="n"><b>LED High Power Color</b></td><td>Color</td><td>255,0,0</td><td>LED color at High power (Power Levels mode).</td></tr>
+<tr><td class="n"><b>LED Low Power Color</b></td><td>Color</td><td>0,255,0</td><td>LED color at Low power (Power Levels mode). <i>Shown only when <b>LED Mode</b> is Power Levels.</i></td></tr>
+<tr><td class="n"><b>LED Medium Power Color</b></td><td>Color</td><td>255,165,0</td><td>LED color at Medium power (Power Levels mode). <i>Shown only when <b>LED Mode</b> is Power Levels.</i></td></tr>
+<tr><td class="n"><b>LED High Power Color</b></td><td>Color</td><td>255,0,0</td><td>LED color at High power (Power Levels mode). <i>Shown only when <b>LED Mode</b> is Power Levels.</i></td></tr>
 <tr><td class="n"><b>LED Tripped Color</b></td><td>Color</td><td>255,0,0</td><td>LED color for a tripped breaker.</td></tr>
 <tr><td class="n"><b>Flash LED When Tripped</b></td><td>Yes / No</td><td>Yes</td><td>Yes flashes the LED while the breaker is tripped.</td></tr>
 <tr class="grp"><td colspan="4">Power Levels</td></tr>
@@ -101,7 +101,7 @@ A tripped breaker reads 0 W, so it also drops to Low.</p>
 <tr><td class="n"><b>Server Version</b></td><td>Read-only</td><td></td><td>Newest stable version on GitHub (after a check).</td></tr>
 <tr><td class="n"><b>Available Versions</b></td><td>(none)</td><td>(none)</td><td>Every newer version on GitHub, beta included. Pick one, then run <b>Install Selected Version</b>.</td></tr>
 <tr><td class="n"><b>Automatic Updates</b></td><td>Off / On</td><td>Off</td><td>On installs a stable release by itself once it has been stable for <b>Stable Days</b>, between 2 and 5 AM.</td></tr>
-<tr><td class="n"><b>Stable Days</b></td><td>0 to 90</td><td>7</td><td>Days a release must have been stable before <b>Automatic Updates</b> installs it.</td></tr>
+<tr><td class="n"><b>Stable Days</b></td><td>0 to 90</td><td>7</td><td>Days a release must have been stable before <b>Automatic Updates</b> installs it. <i>Shown only when <b>Automatic Updates</b> is On.</i></td></tr>
 <tr><td class="n"><b>Update Status</b></td><td>Read-only</td><td></td><td>Result of the last update check or install.</td></tr>
 </table>
 
@@ -185,6 +185,7 @@ A tripped breaker reads 0 W, so it also drops to Low.</p>
 
 <h2 id="history">Version history</h2>
 <table><tr><th>Version</th><th>Changes</th></tr>
+<tr><td class="n">2027.01.01.1</td><td>Allow Remote On is hidden while the breaker counts as Gen 1, and LED Mode shows only the colours it uses (On colour for On/Off, the three power colours for Power Levels); they come back at once when they matter. Updater 1.3.0: Stable Days is hidden while Automatic Updates is Off.</td></tr>
 <tr><td class="n">2026.12.31.2</td><td>Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.</td></tr>
 <tr><td class="n">2026.12.31.1</td><td>Own Composer icons (16 and 32 px).</td></tr>
 <tr><td class="n">2026.12.30.1</td><td>First release on GitHub with date-based versions. GitHub updates (Updates properties and actions), Driver Hub Device Report. Finds the bridge as my_leviton_bridge (and the older name). Debug Mode switches itself off after 10 minutes.</td></tr>
