@@ -67,6 +67,7 @@ troubleshooting: |
   <li><b>LEDs don't change color</b>: set the keypad button's LED behavior to Follow Connection.</li>
   </ul>
 history:
+- '2027.01.01.2: The Documentation tab has a new Ideas and examples section. No other changes.'
 - '2027.01.01.1: Updater 1.3.0: Stable Days is hidden while Automatic Updates is Off.'
 - '2026.12.31.2: Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.'
 - '2026.12.31.1: Own Composer icons (16 and 32 px).'
@@ -76,3 +77,13 @@ history:
 - '1.1.1 (2026-10-24): Debug Mode is Off by default and always switches itself off after 2 hours (also after a restart). Last Commands Received is only recorded while Debug Mode is On.'
 - '1.1.0 (2026-10-22): GFCI status, events and Silence Buzzer; Identify action.'
 - '1.0.0 (2026-10-22): First release. Requires My Leviton Bridge 2.2.0 or later.'
+ideas:
+- title: Hear about a GFCI fault
+  why: A tripped GFCI outlet may power something important, such as a freezer or sump pump.
+  how: Send a push notification on <b>GFCI Fault</b>.
+- title: Schedule seasonal lights
+  why: Holiday or garden lights on an outlet can follow sunset instead of a plug-in timer.
+  how: Run <b>On</b> at sunset and <b>Off</b> at bedtime from the scheduler.
+- title: Turn off when away
+  why: Some plugged-in devices shouldn't run in an empty house.
+  how: Set <b>Allow Remote Off</b> and run <b>Off</b> in a leaving scene.

@@ -69,6 +69,7 @@ technical: |
   Communication uses <code>C4:SendToDevice</code>. Messages: LEV_REGISTER, LEV_UNREGISTER, LEV_GET_LIST, LEV_CONTROL, LEV_REFRESH (child to bridge);
   LEV_HELLO, LEV_LIST, LEV_UPDATE, LEV_MISSING, LEV_RESULT, LEV_BRIDGE_STATUS (bridge to child).</p>
 history:
+- '2027.01.01.2: The Documentation tab has a new Ideas and examples section. No other changes.'
 - '2027.01.01.1: Updater 1.3.0: Stable Days is hidden while Automatic Updates is Off.'
 - '2026.12.31.2: Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.'
 - '2026.12.31.1: Own Composer icons (16 and 32 px). Decora model names corrected: D215R is the in-wall outlet, D215O the outdoor plug-in.'
@@ -82,3 +83,13 @@ history:
 - '1.2.0 (2026-10-22): Agent layout reworked (no combo); bundled breaker driver; Auto Setup; autobind link to breaker drivers.'
 - '1.1.0 (2026-10-22): Now installs as an agent (Agents view). Announces itself to breaker drivers. Delete and re-add from 1.0.0.'
 - '1.0.0 (2026-10-21): First release: LWHEM and LDATA hubs, 2FA, live power refresh, smart breaker children.'
+ideas:
+- title: One alert for any tripped breaker
+  why: With many breakers, one rule covering all of them is simpler than one per breaker.
+  how: Send a push notification on <b>Any Breaker Tripped</b> with <b>LAST_TRIPPED</b> in the text.
+- title: Watch the whole home's power
+  why: A quick look at total power shows when something big is left on.
+  how: Use <b>TOTAL_POWER</b>, for example in a goodnight scene that warns when it is unusually high.
+- title: Hear when the cloud link drops
+  why: While disconnected, no breaker, outlet, dimmer or fan updates.
+  how: Send a notification on <b>Cloud Disconnected</b>.

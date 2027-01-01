@@ -10,10 +10,10 @@ nav a{color:#2a5db0;text-decoration:none}.note{background:#f7f7f7;border-left:3p
 </head><body>
 <!-- Made by tools/docgen.py from doc.yaml, driver.xml and driver.lua. Edit doc.yaml, not this file. -->
 <h1>My Leviton Bridge</h1>
-<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2027.01.01.1</p>
+<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2027.01.01.2</p>
 <p>Connects Control4 to a <b>My Leviton</b> cloud account and serves the Leviton device drivers in the project: Load Center smart breakers on the <b>LWHEM</b> (Gen 1 Wi-Fi hub) and <b>LDATA</b> (Gen 2 Data Hub), Decora smart outlets, dimmers and fan controls. Add one device driver per device, by hand or with the Auto Setup actions.</p>
 <div class="note">Leviton does not publish a local API for these devices. This driver uses the same cloud API as the My Leviton app, so it needs internet access and may need an update if Leviton changes their service.</div>
-<nav><a href="#setup">Setup</a> &middot; <a href="#properties">Properties</a> &middot; <a href="#actions">Actions</a> &middot; <a href="#programming">Programming</a> &middot; <a href="#connections">Connections</a> &middot; <a href="#troubleshooting">Troubleshooting</a> &middot; <a href="#updates">Updates</a> &middot; <a href="#hub">Driver Hub</a> &middot; <a href="#technical">Technical reference</a> &middot; <a href="#history">Version history</a></nav>
+<nav><a href="#setup">Setup</a> &middot; <a href="#properties">Properties</a> &middot; <a href="#actions">Actions</a> &middot; <a href="#programming">Programming</a> &middot; <a href="#ideas">Ideas and examples</a> &middot; <a href="#connections">Connections</a> &middot; <a href="#troubleshooting">Troubleshooting</a> &middot; <a href="#updates">Updates</a> &middot; <a href="#hub">Driver Hub</a> &middot; <a href="#technical">Technical reference</a> &middot; <a href="#history">Version history</a></nav>
 
 <h2 id="setup">Setup</h2>
 <ol>
@@ -95,6 +95,18 @@ nav a{color:#2a5db0;text-decoration:none}.note{background:#f7f7f7;border-left:3p
 <tr><td class="n"><b>CT_&lt;usage&gt;_W</b></td><td>One per energy monitor clamp, made when the panel reports it, for example CT_GRID_W or CT_SOLAR_W: power in watts.</td></tr>
 </table>
 
+<h2 id="ideas">Ideas and examples</h2>
+<p>Ways to use this driver, with the reasons behind them. Adjust the names and numbers to your project.</p>
+<h3>One alert for any tripped breaker</h3>
+<p>With many breakers, one rule covering all of them is simpler than one per breaker.</p>
+<p><b>How:</b> Send a push notification on <b>Any Breaker Tripped</b> with <b>LAST_TRIPPED</b> in the text.</p>
+<h3>Watch the whole home's power</h3>
+<p>A quick look at total power shows when something big is left on.</p>
+<p><b>How:</b> Use <b>TOTAL_POWER</b>, for example in a goodnight scene that warns when it is unusually high.</p>
+<h3>Hear when the cloud link drops</h3>
+<p>While disconnected, no breaker, outlet, dimmer or fan updates.</p>
+<p><b>How:</b> Send a notification on <b>Cloud Disconnected</b>.</p>
+
 <h2 id="connections">Connections</h2>
 <table><tr><th>ID</th><th>Connection</th><th>Type</th><th>What it is for</th></tr>
 <tr><td class="n">1</td><td><b>My Leviton Device Links</b></td><td>Control (MY_LEVITON_DEVICES)</td><td>Link to the Leviton device drivers. They bind themselves.</td></tr>
@@ -127,6 +139,7 @@ LEV_HELLO, LEV_LIST, LEV_UPDATE, LEV_MISSING, LEV_RESULT, LEV_BRIDGE_STATUS (bri
 
 <h2 id="history">Version history</h2>
 <table><tr><th>Version</th><th>Changes</th></tr>
+<tr><td class="n">2027.01.01.2</td><td>The Documentation tab has a new Ideas and examples section. No other changes.</td></tr>
 <tr><td class="n">2027.01.01.1</td><td>Updater 1.3.0: Stable Days is hidden while Automatic Updates is Off.</td></tr>
 <tr><td class="n">2026.12.31.2</td><td>Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.</td></tr>
 <tr><td class="n">2026.12.31.1</td><td>Own Composer icons (16 and 32 px). Decora model names corrected: D215R is the in-wall outlet, D215O the outdoor plug-in.</td></tr>

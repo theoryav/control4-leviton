@@ -2,6 +2,41 @@
   "family": "leviton",
   "releases": [
     {
+      "version": "2027.01.01.2",
+      "status": "beta",
+      "critical": false,
+      "published": "2027-01-01",
+      "stable_since": null,
+      "notes": "Documentation only: new Ideas and examples section in every driver. No code changes.",
+      "files": {
+        "leviton_smart_breaker.c4z": {
+          "version": "2027.01.01.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2027.01.01.2/leviton_smart_breaker.c4z",
+          "sha256": "441605510d167693db4b3d9e60ac7c21a9a04d36c64b645fe207a11e5463aceb"
+        },
+        "leviton_smart_dimmer.c4z": {
+          "version": "2027.01.01.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2027.01.01.2/leviton_smart_dimmer.c4z",
+          "sha256": "c93c7e49d139ab7de5b9fb2c454c6114aaa27a1417708f0d308ea523a68ea1fc"
+        },
+        "leviton_smart_fan.c4z": {
+          "version": "2027.01.01.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2027.01.01.2/leviton_smart_fan.c4z",
+          "sha256": "f3a6e00c3893b8e1a5f0a6b2df61c1341562c63c70a2a2ae9cc5f61c7281be26"
+        },
+        "leviton_smart_outlet.c4z": {
+          "version": "2027.01.01.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2027.01.01.2/leviton_smart_outlet.c4z",
+          "sha256": "ef6a00885d8414fa10d01ab036d227f30a09c840e9c5af5030de5876ed827280"
+        },
+        "my_leviton_bridge.c4z": {
+          "version": "2027.01.01.2",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-leviton/main/c4z/2027.01.01.2/my_leviton_bridge.c4z",
+          "sha256": "49aaa598f57d8ef9789f4bf426efe5ba7b639d6ea9ac13ede33782fbefd56b3f"
+        }
+      }
+    },
+    {
       "version": "2027.01.01.1",
       "status": "beta",
       "critical": false,

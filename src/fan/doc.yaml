@@ -68,6 +68,7 @@ troubleshooting: |
   <li><b>LEDs don't change color</b>: set the keypad button's LED behavior to Follow Connection.</li>
   </ul>
 history:
+- '2027.01.01.2: The Documentation tab has a new Ideas and examples section. No other changes.'
 - '2027.01.01.1: Updater 1.3.0: Stable Days is hidden while Automatic Updates is Off.'
 - '2026.12.31.2: Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.'
 - '2026.12.31.1: Own Composer icons (16 and 32 px).'
@@ -76,3 +77,13 @@ history:
 - '1.0.2 (2026-12-30): Debug Mode now switches itself off after 10 minutes instead of 2 hours.'
 - '1.0.1 (2026-10-24): Debug Mode is Off by default and always switches itself off after 2 hours (also after a restart). Last Commands Received is only recorded while Debug Mode is On.'
 - '1.0.0 (2026-10-22): First release. Requires My Leviton Bridge 2.3.0 or later.'
+ideas:
+- title: Speed up and down from a keypad
+  why: Two buttons for faster and slower are easier than picking a speed.
+  how: Run <b>Speed Up</b> and <b>Speed Down</b> from keypad buttons; <b>On Speed</b> sets the speed used by On.
+- title: Run the fan with the cooling
+  why: A ceiling fan makes a room feel cooler, so the air conditioning can do less.
+  how: When a thermostat's cooling starts, run <b>Set Speed</b>; turn it <b>Off</b> when cooling stops.
+- title: Control it from a Control4 keypad
+  why: A keypad in another spot can act as a second switch.
+  how: Bind buttons to the <b>Top Button Link (On)</b>, <b>Bottom Button Link (Off)</b> or <b>Toggle Button Link</b> connections.

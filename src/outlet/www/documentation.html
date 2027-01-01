@@ -10,11 +10,11 @@ nav a{color:#2a5db0;text-decoration:none}.note{background:#f7f7f7;border-left:3p
 </head><body>
 <!-- Made by tools/docgen.py from doc.yaml, driver.xml and driver.lua. Edit doc.yaml, not this file. -->
 <h1>Leviton Smart Outlet</h1>
-<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2027.01.01.1</p>
+<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2027.01.01.2</p>
 <p>One driver per Leviton <b>Decora Smart Wi-Fi</b> on/off device: in-wall outlets (D215O, DW15R), plug-ins (D215P, DW15P, DW15A),
 outdoor plug-in (D215R), GFCI outlets (D2GF1/D2GF2) and on/off switches (D215S, DW15S, DN15S, D2SCS).
 It shows up as a switch-style light (On/Off). Requires the <b>My Leviton Bridge</b> agent, which uses the same My Leviton account.</p>
-<nav><a href="#setup">Setup</a> &middot; <a href="#s1">Notes</a> &middot; <a href="#properties">Properties</a> &middot; <a href="#actions">Actions</a> &middot; <a href="#programming">Programming</a> &middot; <a href="#connections">Connections</a> &middot; <a href="#troubleshooting">Troubleshooting</a> &middot; <a href="#updates">Updates</a> &middot; <a href="#hub">Driver Hub</a> &middot; <a href="#history">Version history</a></nav>
+<nav><a href="#setup">Setup</a> &middot; <a href="#s1">Notes</a> &middot; <a href="#properties">Properties</a> &middot; <a href="#actions">Actions</a> &middot; <a href="#programming">Programming</a> &middot; <a href="#ideas">Ideas and examples</a> &middot; <a href="#connections">Connections</a> &middot; <a href="#troubleshooting">Troubleshooting</a> &middot; <a href="#updates">Updates</a> &middot; <a href="#hub">Driver Hub</a> &middot; <a href="#history">Version history</a></nav>
 
 <h2 id="setup">Setup</h2>
 <ol>
@@ -97,6 +97,18 @@ It shows up as a switch-style light (On/Off). Requires the <b>My Leviton Bridge<
 <tr><td class="n"><b>GFCI_FAULT</b></td><td>True while a GFCI outlet is tripped.</td></tr>
 </table>
 
+<h2 id="ideas">Ideas and examples</h2>
+<p>Ways to use this driver, with the reasons behind them. Adjust the names and numbers to your project.</p>
+<h3>Hear about a GFCI fault</h3>
+<p>A tripped GFCI outlet may power something important, such as a freezer or sump pump.</p>
+<p><b>How:</b> Send a push notification on <b>GFCI Fault</b>.</p>
+<h3>Schedule seasonal lights</h3>
+<p>Holiday or garden lights on an outlet can follow sunset instead of a plug-in timer.</p>
+<p><b>How:</b> Run <b>On</b> at sunset and <b>Off</b> at bedtime from the scheduler.</p>
+<h3>Turn off when away</h3>
+<p>Some plugged-in devices shouldn't run in an empty house.</p>
+<p><b>How:</b> Set <b>Allow Remote Off</b> and run <b>Off</b> in a leaving scene.</p>
+
 <h2 id="connections">Connections</h2>
 <table><tr><th>ID</th><th>Connection</th><th>Type</th><th>What it is for</th></tr>
 <tr><td class="n">1</td><td><b>My Leviton Device Links</b></td><td>Control (MY_LEVITON_DEVICES)</td><td>Link to the My Leviton Bridge agent. Binds itself.</td></tr>
@@ -123,6 +135,7 @@ It shows up as a switch-style light (On/Off). Requires the <b>My Leviton Bridge<
 
 <h2 id="history">Version history</h2>
 <table><tr><th>Version</th><th>Changes</th></tr>
+<tr><td class="n">2027.01.01.2</td><td>The Documentation tab has a new Ideas and examples section. No other changes.</td></tr>
 <tr><td class="n">2027.01.01.1</td><td>Updater 1.3.0: Stable Days is hidden while Automatic Updates is Off.</td></tr>
 <tr><td class="n">2026.12.31.2</td><td>Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.</td></tr>
 <tr><td class="n">2026.12.31.1</td><td>Own Composer icons (16 and 32 px).</td></tr>
