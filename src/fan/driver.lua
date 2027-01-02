@@ -143,7 +143,7 @@ end
 -- 0-100 level: speed n = n x 25 %. All cloud traffic goes through the
 -- "My Leviton Bridge" agent.
 ---------------------------------------------------------------------------
-DRIVER_VERSION = '2027.01.01.2'
+DRIVER_VERSION = '2027.01.01.3'
 UPDATE_REPO = 'theoryav/control4-leviton'
 require('hub_reporter')
 require('theory_updater')

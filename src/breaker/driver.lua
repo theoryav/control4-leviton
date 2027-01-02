@@ -142,7 +142,7 @@ end
 --   Off = remote trip, On = remote on (Gen 2 breakers only).
 -- All cloud traffic goes through the "My Leviton Bridge" driver.
 ---------------------------------------------------------------------------
-DRIVER_VERSION = '2027.01.01.2'
+DRIVER_VERSION = '2027.01.01.3'
 UPDATE_REPO = 'theoryav/control4-leviton'
 require('hub_reporter')
 require('theory_updater')

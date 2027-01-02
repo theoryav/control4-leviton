@@ -145,7 +145,7 @@ end
 -- endpoints, bandwidth refresh, leg voltages) are adapted from ldata-ha,
 -- MIT License, Copyright (c) 2026 ldata-ha contributors. See THIRD_PARTY_NOTICES.md.
 ---------------------------------------------------------------------------
-DRIVER_VERSION = '2027.01.01.2'
+DRIVER_VERSION = '2027.01.01.3'
 UPDATE_REPO = 'theoryav/control4-leviton'
 require('hub_reporter')
 require('theory_updater')
