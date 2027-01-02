@@ -1,6 +1,6 @@
 <devicedata>
   <agent>True</agent>
-  <copyright>Copyright 2026 THEORY. My Leviton protocol handling adapted from ldata-ha (MIT licence).</copyright>
+  <copyright>Copyright (c) 2026-2027 Steven Stogrin and THEORY. MIT licence. My Leviton protocol handling adapted from ldata-ha (MIT licence).</copyright>
   <creator>Steven Stogrin</creator>
   <name>My Leviton Bridge</name>
   <model>My Leviton Bridge</model>

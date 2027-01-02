@@ -1,3 +1,4 @@
+-- Copyright (c) 2026-2027 Steven Stogrin and THEORY. MIT licence, see LICENSE in the source repository.
 ---------------------------------------------------------------------------
 -- Minimal JSON encode/decode (pure Lua 5.1). JSON null decodes to JSON.null
 -- (a sentinel) so "field present but null" can be told apart from missing.

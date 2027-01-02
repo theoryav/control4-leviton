@@ -1,3 +1,4 @@
+-- Copyright (c) 2026-2027 Steven Stogrin and THEORY. MIT licence, see LICENSE in the source repository.
 -- Simulated controller smoke test for the My Leviton drivers (Lua 5.1, like Control4).
 -- Run from the repo root:  lua src/test_harness.lua
 -- Loads each driver with a fake C4 API, starts it, and checks the GitHub updater and
