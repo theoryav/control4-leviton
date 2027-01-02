@@ -9,13 +9,15 @@ switches, dimmers and fan speed controls. They connect through the My Leviton cl
 
 ## Drivers in this repo
 
-| Driver | File | Type | Version | What it does |
-|---|---|---|---|---|
-| My Leviton Bridge | `my_leviton_bridge.c4z` | Agent | 2027.01.01.2 | Signs in to My Leviton (two-factor supported), finds hubs, breakers and Decora devices, polls them and sends commands for every device driver |
-| Leviton Smart Breaker | `leviton_smart_breaker.c4z` | Light (`light_v2`, switch style) | 2027.01.01.2 | One per smart breaker. Off trips the breaker remotely, On turns it back on (Gen 2). Power, current, voltage and energy |
-| Leviton Smart Outlet | `leviton_smart_outlet.c4z` | Light (`light_v2`, switch style) | 2027.01.01.2 | One per Decora Wi-Fi outlet, plug-in, GFCI or on/off switch. GFCI status, silence buzzer, identify |
-| Leviton Smart Dimmer | `leviton_smart_dimmer.c4z` | Light (`light_v2`, dimmer) | 2027.01.01.2 | One per Decora Wi-Fi dimmer, including the motion-sensing dimmer (occupancy) |
-| Leviton Smart Fan | `leviton_smart_fan.c4z` | Fan (`fan`) | 2027.01.01.2 | One per Decora fan speed control, 4 speeds |
+| Driver | File | Type | Version | Status | What it does |
+|---|---|---|---|---|---|
+| My Leviton Bridge | `my_leviton_bridge.c4z` | Agent | 2027.01.01.2 | beta | Signs in to My Leviton (two-factor supported), finds hubs, breakers and Decora devices, polls them and sends commands for every device driver |
+| Leviton Smart Breaker | `leviton_smart_breaker.c4z` | Light (`light_v2`, switch style) | 2027.01.01.2 | beta | One per smart breaker. Off trips the breaker remotely, On turns it back on (Gen 2). Power, current, voltage and energy |
+| Leviton Smart Outlet | `leviton_smart_outlet.c4z` | Light (`light_v2`, switch style) | 2027.01.01.2 | beta | One per Decora Wi-Fi outlet, plug-in, GFCI or on/off switch. GFCI status, silence buzzer, identify |
+| Leviton Smart Dimmer | `leviton_smart_dimmer.c4z` | Light (`light_v2`, dimmer) | 2027.01.01.2 | beta | One per Decora Wi-Fi dimmer, including the motion-sensing dimmer (occupancy) |
+| Leviton Smart Fan | `leviton_smart_fan.c4z` | Fan (`fan`) | 2027.01.01.2 | beta | One per Decora fan speed control, 4 speeds |
+
+Status is the release status the updater sees in `releases.json` (beta, release candidate or stable). `python3 tools/readme_status.py` checks this table against it, and `--fix` updates it.
 
 Versions are dates: `YYYY.MM.DD.N` is the build date and the build number that day.
 Composer shows the same build as the integer `YYYYMMDDNN` (for example 2026123001).
